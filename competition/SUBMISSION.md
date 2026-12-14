@@ -12,11 +12,11 @@
 
 ## What changed and why
 
-We post-trained `google/gemma-4-E4B-it` with Halo Full-BF16 SFT followed by 3 iterations of Halo Offline GRPO (`unslopper/`) into a prompt-steered Controllable Unslopper controlled by 7 explicit dials (`coverage`, `audience`, `format`, `tone`, `cut`, `hype`, `preserve`). Removing lexical slop (`w_clean=0.0`) and low-perplexity (`w_ppl=0.0`) from the RL reward keeps our 1,500-ngram anti-slop table and base-LM perplexity strictly held out, preventing blacklist gaming while optimizing coverage calibration, quadratic-gated information density, format compliance with bleed guards, anti-lazy-copy paraphrasing, and hard precision/pin/repetition-loop vetoes. Cleaning slogan-claims from SFT and RL prompts fixed the failure mode where `coverage=100%` forced models to retain hype filler.
+We post-trained `google/gemma-4-E4B-it` with Halo Full-BF16 SFT followed by 3 iterations of Halo Offline GRPO (`unslopper/`) into **Unslopper-GRPO** (`akhilaaa3/unslopper-grpo`) — an LLM meant for humans to understand and unslop AI text, steered by 7 explicit dials (`coverage`, `audience`, `format`, `tone`, `cut`, `hype`, `preserve`). Removing lexical slop (`w_clean=0.0`) and low-perplexity (`w_ppl=0.0`) from the RL reward keeps our 1,500-ngram anti-slop table and base-LM perplexity strictly held out, preventing blacklist gaming while optimizing coverage calibration, quadratic-gated information density, format compliance with bleed guards, anti-lazy-copy paraphrasing, and hard precision/pin/repetition-loop vetoes. Cleaning slogan-claims from SFT and RL prompts fixed the failure mode where `coverage=100%` forced models to retain hype filler.
 
 ## Result
 
-Headline metric (`unslopper verifiable reward`, scalar `[-1, 1]`): **`0.5531 ± 0.0130` (Base `google/gemma-4-E4B-it`) → `0.6239 ± 0.0192` (`akhilaaa3/gemma-4-E4B-it-unslopper-grpo-v3-iter3`, `+0.0708`, >5σ)**.
+Headline metric (`unslopper verifiable reward`, scalar `[-1, 1]`): **`0.5531 ± 0.0130` (Base `google/gemma-4-E4B-it`) → `0.6239 ± 0.0192` (`akhilaaa3/unslopper-grpo`, `+0.0708`, >5σ)**.
 
 Conditions: 1× H200, `public.ecr.aws/whitecircle/halo:hopper-1.3.0`, BF16 SDPA, `enable_thinking=False`, `T=0.3`, `top_p=0.95`, `max_new_tokens=768`, 3 repeats (seeds `42, 43, 44`), 160 `eval_main` + 160 `eval_counterfactual` items per seed, frozen `Qwen/Qwen3-8B` two-pass verifier + `Qwen/Qwen3-4B-Base` PPL canary.
 
@@ -41,7 +41,7 @@ Conditions: 1× H200, `public.ecr.aws/whitecircle/halo:hopper-1.3.0`, BF16 SDPA,
 ## How to reproduce
 
 ```bash
-python3 unslopper/eval_unslopper.py --model_path akhilaaa3/gemma-4-E4B-it-unslopper-grpo-v3-iter3 --eval_data akhilaaa3/unslopper-ft-gemma-data --seeds 42,43,44 --output_dir /tmp/unslopper_eval --report_to=none
+python3 unslopper/eval_unslopper.py --model_path akhilaaa3/unslopper-grpo --eval_data akhilaaa3/unslopper-ft-gemma-data --seeds 42,43,44 --output_dir /tmp/unslopper_eval --report_to=none
 ```
 
 Needs 1× H200 GPU inside `public.ecr.aws/whitecircle/halo:hopper-1.3.0` (zero tokens, zero extra pip installs), ~18 minutes for all 3 seeds (replace `--model_path` with `google/gemma-4-E4B-it` for the baseline).

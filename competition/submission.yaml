@@ -7,7 +7,7 @@ track: "ft-gemma"
 partner_tracks:
   - "modal"
   - "openrouter"
-title: "Controllable Unslopper on Gemma-4 E4B via Zero-Blacklist Halo SFT + 3-Iter Offline GRPO"
+title: "Unslopper-GRPO (Gemma-4 E4B): LLM Meant for Humans to Understand & Unslop via Zero-Blacklist Halo Offline GRPO"
 description: >-
   Post-trained google/gemma-4-E4B-it (Full BF16, attn_implementation: sdpa, enable_thinking=False) using
   Halo Full-BF16 SFT followed by 3 iterations of Halo Offline GRPO (unslopper/recipes/) to turn bloated AI
@@ -24,7 +24,7 @@ base_commit: "d18283633f241412d888c2d9a3c3858698be38bd"
 # 2. How we run it                                                                              (every track)
 # ------------------------------------------------------------------------------------------------------------
 run:
-  command: "python3 unslopper/eval_unslopper.py --model_path akhilaaa3/gemma-4-E4B-it-unslopper-grpo-v3-iter3 --eval_data akhilaaa3/unslopper-ft-gemma-data --seeds 42,43,44 --output_dir /tmp/unslopper_eval --report_to=none"
+  command: "python3 unslopper/eval_unslopper.py --model_path akhilaaa3/unslopper-grpo --eval_data akhilaaa3/unslopper-ft-gemma-data --seeds 42,43,44 --output_dir /tmp/unslopper_eval --report_to=none"
   config: "unslopper/recipes/ft_gemma4_e4b_offline_grpo.yaml"
   gpus: 1
   hardware: "H200"
@@ -74,7 +74,7 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: "akhilaaa3/gemma-4-E4B-it-unslopper-grpo-v3-iter3"
+  checkpoint: "akhilaaa3/unslopper-grpo"
   recipe: "unslopper/recipes/ft_gemma4_e4b_offline_grpo.yaml"
   command: "halo launch sft unslopper/recipes/ft_gemma4_e4b_sft_v3_scaled.yaml -n 1 && halo launch grpo/offline unslopper/recipes/ft_gemma4_e4b_offline_grpo.yaml -n 1"
   dataset: "akhilaaa3/unslopper-ft-gemma-data"
@@ -90,7 +90,7 @@ finetune:
     - "openrouter: deepseek/deepseek-v4.1-flash-1017"
     - "openrouter: moonshotai/kimi-k3.1-pro"
     - "google: gemini-4-neon"
-  eval_command: "python3 unslopper/eval_unslopper.py --model_path akhilaaa3/gemma-4-E4B-it-unslopper-grpo-v3-iter3 --eval_data akhilaaa3/unslopper-ft-gemma-data --seeds 42,43,44 --output_dir /tmp/unslopper_eval --report_to=none"
+  eval_command: "python3 unslopper/eval_unslopper.py --model_path akhilaaa3/unslopper-grpo --eval_data akhilaaa3/unslopper-ft-gemma-data --seeds 42,43,44 --output_dir /tmp/unslopper_eval --report_to=none"
   eval_data: "akhilaaa3/unslopper-ft-gemma-data"
   post: ""
 
