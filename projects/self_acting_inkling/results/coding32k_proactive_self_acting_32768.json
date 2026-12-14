@@ -1,0 +1,6884 @@
+{
+  "tag": "coding32k_proactive_self_acting_32768",
+  "summary": {
+    "arm": "proactive_self_acting",
+    "budget_tokens": 32768,
+    "n_tasks": 25,
+    "pass_count": 13,
+    "pass_rate": 0.52,
+    "mean_turns": 19.52,
+    "median_peak_prompt_tok": 17886,
+    "max_peak_prompt_tok": 26486,
+    "lcp_cache_hit_rate": 0.9037,
+    "mean_prompt_tok": 223822.8,
+    "mean_uncached_prefill_tok": 21560.1,
+    "mean_completion_tok": 10090.8,
+    "compact_used_pct": 0.2,
+    "mean_compact_calls": 0.2,
+    "median_first_compact_pct": 86.6,
+    "mean_fork_calls": 0.0,
+    "mean_reopen_calls": 0.0,
+    "mean_ledger_calls": 0.08,
+    "overflow_fail_pct": 0.0,
+    "mean_repeated_tools": 1.64,
+    "mean_tool_parse_err": 0.04,
+    "wall_total_s": 303.9
+  },
+  "episodes": [
+    {
+      "task_id": "swedev_01_oauthlib_5etby86x",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": true,
+      "score": 1.0,
+      "score_details": {
+        "passed": true,
+        "score": 1.0,
+        "f2p_ok": true,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": ""
+      },
+      "turns": 17,
+      "vllm_calls": 17,
+      "wall_s": 29.26,
+      "total_prompt_tokens": 184120,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 184120,
+      "total_lcp_cached_tokens": 163396,
+      "total_lcp_uncached_tokens": 20724,
+      "total_completion_tokens": 1959,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.8874,
+      "raw_usage_sample": {
+        "prompt_tokens": 2237,
+        "total_tokens": 2332,
+        "completion_tokens": 95,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "compact_calls": 0,
+      "first_compact_usage_pct": null,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 0,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 0,
+      "repeated_tool_calls": 4,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 1886,
+          "cached_tok": 0,
+          "comp_tok": 47,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"pattern\":\"openid_authorization_validator\"}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 2237,
+          "cached_tok": 0,
+          "comp_tok": 95,
+          "tools": [
+            "read_file",
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib/openid/connect/core/grant_types/implicit.py\"}",
+            "{\"path\":\"oauthlib/openid/connect/core/grant_types/base.py\"}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 5288,
+          "cached_tok": 0,
+          "comp_tok": 105,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib/openid/connect/core/grant_types/hybrid.py\"}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 6201,
+          "cached_tok": 0,
+          "comp_tok": 93,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib/openid/connect/core/grant_types/base.py\",\"pattern\":\"def openid_authorization_validator\"}"
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 6328,
+          "cached_tok": 0,
+          "comp_tok": 64,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":260,\"path\":\"oauthlib/openid/connect/core/grant_types/base.py\",\"start_line\":146}"
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 8108,
+          "cached_tok": 0,
+          "comp_tok": 64,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":330,\"path\":\"oauthlib/openid/connect/core/grant_types/base.py\",\"start_line\":260}"
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 9106,
+          "cached_tok": 0,
+          "comp_tok": 62,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests\"}"
+          ]
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 11859,
+          "cached_tok": 0,
+          "comp_tok": 77,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/openid/connect/core/grant_types/test_implicit.py\"}"
+          ]
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 12937,
+          "cached_tok": 0,
+          "comp_tok": 179,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        if not request_info:  # returns immediately if OAuth2.0\\n            return request_info\\n        \\\""
+          ]
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 13126,
+          "cached_tok": 0,
+          "comp_tok": 207,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        if not request_info:  # returns immediately if OAuth2.0\\n            return request_info\\n        \\\""
+          ]
+        },
+        {
+          "turn": 11,
+          "prompt_tok": 13357,
+          "cached_tok": 0,
+          "comp_tok": 142,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib/openid/connect/core/grant_types/implicit.py\"}"
+          ]
+        },
+        {
+          "turn": 12,
+          "prompt_tok": 14057,
+          "cached_tok": 0,
+          "comp_tok": 313,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"    def openid_authorization_validator(self, request):\\n        \\\"\\\"\\\"Additional validation when following t"
+          ]
+        },
+        {
+          "turn": 13,
+          "prompt_tok": 14376,
+          "cached_tok": 0,
+          "comp_tok": 80,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib/openid/connect/core/grant_types/implicit.py\"}"
+          ]
+        },
+        {
+          "turn": 14,
+          "prompt_tok": 15076,
+          "cached_tok": 0,
+          "comp_tok": 178,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"            raise InvalidRequestError(\\n                request=request,\\n                description='Reque"
+          ]
+        },
+        {
+          "turn": 15,
+          "prompt_tok": 15273,
+          "cached_tok": 0,
+          "comp_tok": 49,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/openid/connect/core/grant_types/test_implicit.py\"}"
+          ]
+        },
+        {
+          "turn": 16,
+          "prompt_tok": 16041,
+          "cached_tok": 0,
+          "comp_tok": 32,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests\"}"
+          ]
+        },
+        {
+          "turn": 17,
+          "prompt_tok": 18864,
+          "cached_tok": 0,
+          "comp_tok": 172,
+          "tools": [
+            "submit_done"
+          ],
+          "args": [
+            "{\"summary\":\"Fixed OpenID Connect implicit flow nonce validation bypass in oauthlib/openid/connect/core/grant_types/impli"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "swedev_02_oauthlib_oz0hojtv",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": false,
+      "score": 0.0,
+      "score_details": {
+        "passed": false,
+        "score": 0.0,
+        "f2p_ok": false,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": "6749/endpoints/test_scope_handling.py::TestScopeHandling::test_invalid_scope\nFAILED tests/oauth2/rfc6749/endpoints/test_scope_handling.py::TestScopeHandling::test_scope_changed\nFAILED tests/oauth2/rfc6749/endpoints/test_scope_handling.py::TestScopeHandling::test_scope_preservation\n12 failed in 0.23s"
+      },
+      "turns": 25,
+      "vllm_calls": 25,
+      "wall_s": 114.82,
+      "total_prompt_tokens": 317654,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 317654,
+      "total_lcp_cached_tokens": 295433,
+      "total_lcp_uncached_tokens": 22221,
+      "total_completion_tokens": 14531,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.93,
+      "raw_usage_sample": {
+        "prompt_tokens": 2104,
+        "total_tokens": 2150,
+        "completion_tokens": 46,
+        "completion_tokens_details": {
+          "reasoning_tokens": 6
+        }
+      },
+      "compact_calls": 0,
+      "first_compact_usage_pct": null,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 0,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 0,
+      "repeated_tool_calls": 0,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 1996,
+          "cached_tok": 0,
+          "comp_tok": 68,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib/oauth2/rfc6749/grant_types.py\",\"pattern\":\"class ResourceOwnerPasswordCredentialsGrant\"}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 2104,
+          "cached_tok": 0,
+          "comp_tok": 46,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"pattern\":\"class ResourceOwnerPasswordCredentialsGrant\"}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 2246,
+          "cached_tok": 0,
+          "comp_tok": 54,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib/oauth2/rfc6749/grant_types/resource_owner_password_credentials.py\"}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 4154,
+          "cached_tok": 0,
+          "comp_tok": 79,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib/oauth2/rfc6749/grant_types/base.py\"}"
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 6633,
+          "cached_tok": 0,
+          "comp_tok": 82,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib\",\"pattern\":\"def create_token_response\"}"
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 6987,
+          "cached_tok": 0,
+          "comp_tok": 66,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":120,\"path\":\"oauthlib/oauth2/rfc6749/grant_types/client_credentials.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 8658,
+          "cached_tok": 0,
+          "comp_tok": 99,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib\",\"pattern\":\"_get_default_headers\"}"
+          ]
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 8871,
+          "cached_tok": 0,
+          "comp_tok": 64,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":240,\"path\":\"oauthlib/oauth2/rfc6749/grant_types/base.py\",\"start_line\":180}"
+          ]
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 9780,
+          "cached_tok": 0,
+          "comp_tok": 88,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib/oauth2/rfc6749/grant_types/refresh_token.py\"}"
+          ]
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 11774,
+          "cached_tok": 0,
+          "comp_tok": 131,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"tests/oauth2/rfc6749/grant_types/test_resource_owner_password.py\",\"pattern\":\"create_token_response\"}"
+          ]
+        },
+        {
+          "turn": 11,
+          "prompt_tok": 12289,
+          "cached_tok": 0,
+          "comp_tok": 69,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":130,\"path\":\"tests/oauth2/rfc6749/grant_types/test_resource_owner_password.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 12,
+          "prompt_tok": 14464,
+          "cached_tok": 0,
+          "comp_tok": 1160,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib/oauth2/rfc6749/grant_types/resource_owner_password_credentials.py\",\"pattern\":\"authenticate_client|clie"
+          ]
+        },
+        {
+          "turn": 13,
+          "prompt_tok": 14615,
+          "cached_tok": 0,
+          "comp_tok": 449,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/oauth2/rfc6749/grant_types/test_resource_owner_password.py\"}"
+          ]
+        },
+        {
+          "turn": 14,
+          "prompt_tok": 15959,
+          "cached_tok": 0,
+          "comp_tok": 1152,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib/oauth2/rfc6749/grant_types/authorization_code.py\",\"pattern\":\"client_authentication_required\"}"
+          ]
+        },
+        {
+          "turn": 15,
+          "prompt_tok": 16110,
+          "cached_tok": 0,
+          "comp_tok": 67,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":330,\"path\":\"oauthlib/oauth2/rfc6749/grant_types/authorization_code.py\",\"start_line\":283}"
+          ]
+        },
+        {
+          "turn": 16,
+          "prompt_tok": 16874,
+          "cached_tok": 0,
+          "comp_tok": 1773,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":156,\"path\":\"tests/oauth2/rfc6749/grant_types/test_resource_owner_password.py\",\"start_line\":128}"
+          ]
+        },
+        {
+          "turn": 17,
+          "prompt_tok": 17416,
+          "cached_tok": 0,
+          "comp_tok": 1489,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib/oauth2/rfc6749/grant_types/authorization_code.py\",\"pattern\":\"def _create_cors_headers\"}"
+          ]
+        },
+        {
+          "turn": 18,
+          "prompt_tok": 17537,
+          "cached_tok": 0,
+          "comp_tok": 46,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib\",\"pattern\":\"_create_cors_headers\"}"
+          ]
+        },
+        {
+          "turn": 19,
+          "prompt_tok": 17727,
+          "cached_tok": 0,
+          "comp_tok": 1416,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib/oauth2/rfc6749/grant_types/resource_owner_password_credentials.py\",\"pattern\":\"authenticate_client_id|a"
+          ]
+        },
+        {
+          "turn": 20,
+          "prompt_tok": 17878,
+          "cached_tok": 0,
+          "comp_tok": 787,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib/oauth2/rfc6749/grant_types/resource_owner_password_credentials.py\",\"pattern\":\"def validate_token_reque"
+          ]
+        },
+        {
+          "turn": 21,
+          "prompt_tok": 18025,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 22,
+          "prompt_tok": 18056,
+          "cached_tok": 0,
+          "comp_tok": 78,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib/oauth2/rfc6749/grant_types/authorization_code.py\",\"pattern\":\"def validate_token_request\"}"
+          ]
+        },
+        {
+          "turn": 23,
+          "prompt_tok": 18185,
+          "cached_tok": 0,
+          "comp_tok": 67,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":520,\"path\":\"oauthlib/oauth2/rfc6749/grant_types/authorization_code.py\",\"start_line\":434}"
+          ]
+        },
+        {
+          "turn": 24,
+          "prompt_tok": 19641,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 25,
+          "prompt_tok": 19675,
+          "cached_tok": 0,
+          "comp_tok": 81,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib/oauth2/rfc6749/grant_types/resource_owner_password_credentials.py\",\"pattern\":\"refresh_token\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "swedev_03_oauthlib_vzm6l8ye",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": true,
+      "score": 1.0,
+      "score_details": {
+        "passed": true,
+        "score": 1.0,
+        "f2p_ok": true,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": ""
+      },
+      "turns": 14,
+      "vllm_calls": 14,
+      "wall_s": 20.16,
+      "total_prompt_tokens": 132559,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 132559,
+      "total_lcp_cached_tokens": 112841,
+      "total_lcp_uncached_tokens": 19718,
+      "total_completion_tokens": 1141,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.8513,
+      "raw_usage_sample": {
+        "prompt_tokens": 3097,
+        "total_tokens": 3159,
+        "completion_tokens": 62,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "compact_calls": 0,
+      "first_compact_usage_pct": null,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 0,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 0,
+      "repeated_tool_calls": 2,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 2015,
+          "cached_tok": 0,
+          "comp_tok": 47,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"pattern\":\"parse_request_body_response\"}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 3097,
+          "cached_tok": 0,
+          "comp_tok": 62,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":480,\"path\":\"oauthlib/oauth2/rfc6749/clients/base.py\",\"start_line\":360}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 4921,
+          "cached_tok": 0,
+          "comp_tok": 37,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"pattern\":\"populate_token_attributes\"}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 5264,
+          "cached_tok": 0,
+          "comp_tok": 62,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":602,\"path\":\"oauthlib/oauth2/rfc6749/clients/base.py\",\"start_line\":540}"
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 6191,
+          "cached_tok": 0,
+          "comp_tok": 74,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib\",\"pattern\":\"token_type|mac_algorithm\"}"
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 8478,
+          "cached_tok": 0,
+          "comp_tok": 110,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/oauth2/rfc6749/clients/test_base.py\"}"
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 9417,
+          "cached_tok": 0,
+          "comp_tok": 76,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/oauth2/rfc6749/clients/test_base.py::ClientTest::test_parse_token_response_invalid_expires_at\"}"
+          ]
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 9852,
+          "cached_tok": 0,
+          "comp_tok": 76,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/oauth2/rfc6749/clients/test_base.py::ClientTest::test_parse_token_response_invalid_expires_at\"}"
+          ]
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 10287,
+          "cached_tok": 0,
+          "comp_tok": 74,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":400,\"path\":\"tests/oauth2/rfc6749/clients/test_base.py\",\"start_line\":315}"
+          ]
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 11739,
+          "cached_tok": 0,
+          "comp_tok": 84,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib\",\"pattern\":\"mac_algorithm|token_type\"}"
+          ]
+        },
+        {
+          "turn": 11,
+          "prompt_tok": 14026,
+          "cached_tok": 0,
+          "comp_tok": 232,
+          "tools": [
+            "edit_file",
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        if 'token_type' in response:\\n            self.token_type = response.get('token_type')\",\"old_str\":\" ",
+            "{\"new_str\":\"        if 'mac_algorithm' in response:\\n            self.mac_algorithm = response.get('mac_algorithm')\",\"ol"
+          ]
+        },
+        {
+          "turn": 12,
+          "prompt_tok": 14322,
+          "cached_tok": 0,
+          "comp_tok": 47,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/oauth2/rfc6749/clients/test_base.py\"}"
+          ]
+        },
+        {
+          "turn": 13,
+          "prompt_tok": 15064,
+          "cached_tok": 0,
+          "comp_tok": 32,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests\"}"
+          ]
+        },
+        {
+          "turn": 14,
+          "prompt_tok": 17886,
+          "cached_tok": 0,
+          "comp_tok": 128,
+          "tools": [
+            "submit_done"
+          ],
+          "args": [
+            "{\"summary\":\"Fixed OAuth2 client token attribute population in oauthlib/oauth2/rfc6749/clients/base.py: populate_token_at"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "swedev_04_oauthlib_j2pkh539",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": false,
+      "score": 0.0,
+      "score_details": {
+        "passed": false,
+        "score": 0.0,
+        "f2p_ok": false,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": "fc5849/endpoints/test_resource.py::ResourceEndpointTest::test_validate_client_key\nFAILED tests/oauth1/rfc5849/endpoints/test_resource.py::ResourceEndpointTest::test_validate_realms\nFAILED tests/oauth1/rfc5849/endpoints/test_resource.py::ResourceEndpointTest::test_validate_signature\n7 failed in 0.21s"
+      },
+      "turns": 25,
+      "vllm_calls": 25,
+      "wall_s": 36.13,
+      "total_prompt_tokens": 318341,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 318341,
+      "total_lcp_cached_tokens": 272555,
+      "total_lcp_uncached_tokens": 45786,
+      "total_completion_tokens": 3511,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.8562,
+      "raw_usage_sample": {
+        "prompt_tokens": 3594,
+        "total_tokens": 3653,
+        "completion_tokens": 59,
+        "completion_tokens_details": {
+          "reasoning_tokens": 9
+        }
+      },
+      "compact_calls": 1,
+      "first_compact_usage_pct": 80.4,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 1,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 0,
+      "repeated_tool_calls": 0,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 2113,
+          "cached_tok": 0,
+          "comp_tok": 42,
+          "tools": [
+            "list_files"
+          ],
+          "args": [
+            "{\"subdir\":\".\"}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 3594,
+          "cached_tok": 0,
+          "comp_tok": 59,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib/oauth1/rfc5849/endpoints/resource.py\"}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 5204,
+          "cached_tok": 0,
+          "comp_tok": 62,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib/oauth1/rfc5849/endpoints/base.py\"}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 7595,
+          "cached_tok": 0,
+          "comp_tok": 83,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":250,\"path\":\"oauthlib/oauth1/rfc5849/endpoints/base.py\",\"start_line\":156}"
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 8952,
+          "cached_tok": 0,
+          "comp_tok": 83,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/oauth1\"}"
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 11614,
+          "cached_tok": 0,
+          "comp_tok": 69,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"tests/oauth1/rfc5849/endpoints/test_resource.py\"}"
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 13283,
+          "cached_tok": 0,
+          "comp_tok": 137,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib/oauth1/rfc5849/request_validator.py\"}"
+          ]
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 15661,
+          "cached_tok": 0,
+          "comp_tok": 139,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/oauth1/rfc5849/endpoints/test_resource.py\"}"
+          ]
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 17605,
+          "cached_tok": 0,
+          "comp_tok": 222,
+          "tools": [
+            "run_pytest",
+            "grep_repo"
+          ],
+          "args": [
+            "{\"target\":\"tests/oauth1/rfc5849/endpoints/test_resource.py::ResourceEndpointTest::test_missing_parameters\"}",
+            "{\"path\":\"oauthlib\",\"pattern\":\"validator_log|validate_timestamp_and_nonce|validate_nonce\"}"
+          ]
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 19111,
+          "cached_tok": 0,
+          "comp_tok": 204,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":230,\"path\":\"oauthlib/oauth1/rfc5849/endpoints/access_token.py\",\"start_line\":100}"
+          ]
+        },
+        {
+          "turn": 11,
+          "prompt_tok": 20823,
+          "cached_tok": 0,
+          "comp_tok": 130,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":230,\"path\":\"oauthlib/oauth1/rfc5849/endpoints/request_token.py\",\"start_line\":100}"
+          ]
+        },
+        {
+          "turn": 12,
+          "prompt_tok": 22524,
+          "cached_tok": 0,
+          "comp_tok": 224,
+          "tools": [
+            "read_file",
+            "grep_repo"
+          ],
+          "args": [
+            "{\"end_line\":120,\"path\":\"oauthlib/oauth1/rfc5849/endpoints/signature_only.py\",\"start_line\":1}",
+            "{\"path\":\"oauthlib/oauth1/rfc5849/request_validator.py\",\"pattern\":\"def validate_timestamp_and_nonce|def validate_realms|d"
+          ]
+        },
+        {
+          "turn": 13,
+          "prompt_tok": 23925,
+          "cached_tok": 0,
+          "comp_tok": 200,
+          "tools": [
+            "pin_ledger"
+          ],
+          "args": [
+            "{\"active_rules\":\"Fix oauth1 ResourceEndpoint validation; do not modify tests/.\",\"key_findings\":\"Tests in tests/oauth1/rf"
+          ]
+        },
+        {
+          "turn": 14,
+          "prompt_tok": 24300,
+          "cached_tok": 0,
+          "comp_tok": 199,
+          "tools": [
+            "collapse_tail"
+          ],
+          "args": [
+            "{\"from_event_id\":1,\"summary_text\":\"OAuth1 ResourceEndpoint bug: tests/oauth1/rfc5849/endpoints/test_resource.py expects "
+          ]
+        },
+        {
+          "turn": 15,
+          "prompt_tok": 2306,
+          "cached_tok": 0,
+          "comp_tok": 77,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":200,\"path\":\"oauthlib/oauth1/rfc5849/endpoints/resource.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 16,
+          "prompt_tok": 3932,
+          "cached_tok": 0,
+          "comp_tok": 150,
+          "tools": [
+            "read_file",
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":120,\"path\":\"oauthlib/oauth1/rfc5849/endpoints/base.py\",\"start_line\":1}",
+            "{\"end_line\":120,\"path\":\"oauthlib/oauth1/rfc5849/endpoints/access_token.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 17,
+          "prompt_tok": 7417,
+          "cached_tok": 0,
+          "comp_tok": 76,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"tests/oauth1/rfc5849/endpoints/test_resource.py\",\"pattern\":\"def test_\"}"
+          ]
+        },
+        {
+          "turn": 18,
+          "prompt_tok": 7734,
+          "cached_tok": 0,
+          "comp_tok": 64,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":130,\"path\":\"tests/oauth1/rfc5849/endpoints/test_resource.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 19,
+          "prompt_tok": 9419,
+          "cached_tok": 0,
+          "comp_tok": 155,
+          "tools": [
+            "read_file",
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":239,\"path\":\"oauthlib/oauth1/rfc5849/endpoints/base.py\",\"start_line\":120}",
+            "{\"end_line\":200,\"path\":\"oauthlib/oauth1/rfc5849/endpoints/signature_only.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 20,
+          "prompt_tok": 12374,
+          "cached_tok": 0,
+          "comp_tok": 100,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":215,\"path\":\"oauthlib/oauth1/rfc5849/endpoints/access_token.py\",\"start_line\":120}"
+          ]
+        },
+        {
+          "turn": 21,
+          "prompt_tok": 13830,
+          "cached_tok": 0,
+          "comp_tok": 315,
+          "tools": [
+            "read_file",
+            "grep_repo"
+          ],
+          "args": [
+            "{\"end_line\":200,\"path\":\"oauthlib/oauth1/rfc5849/endpoints/request_token.py\",\"start_line\":100}",
+            "{\"path\":\"oauthlib/common.py\",\"pattern\":\"validator_log\"}"
+          ]
+        },
+        {
+          "turn": 22,
+          "prompt_tok": 15466,
+          "cached_tok": 0,
+          "comp_tok": 128,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib/oauth1/rfc5849/validator.py\",\"pattern\":\"def (validate_timestamp_and_nonce|validate_realms|validate_acc"
+          ]
+        },
+        {
+          "turn": 23,
+          "prompt_tok": 15598,
+          "cached_tok": 0,
+          "comp_tok": 74,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib\",\"pattern\":\"def (validate_timestamp_and_nonce|validate_realms|validate_access_token|validate_client_ke"
+          ]
+        },
+        {
+          "turn": 24,
+          "prompt_tok": 16020,
+          "cached_tok": 0,
+          "comp_tok": 62,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":700,\"path\":\"oauthlib/oauth1/rfc5849/request_validator.py\",\"start_line\":560}"
+          ]
+        },
+        {
+          "turn": 25,
+          "prompt_tok": 17941,
+          "cached_tok": 0,
+          "comp_tok": 457,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":260,\"path\":\"oauthlib/oauth1/rfc5849/request_validator.py\",\"start_line\":195}"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "swedev_05_oauthlib_cthm4php",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": true,
+      "score": 1.0,
+      "score_details": {
+        "passed": true,
+        "score": 1.0,
+        "f2p_ok": true,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": ""
+      },
+      "turns": 11,
+      "vllm_calls": 11,
+      "wall_s": 26.08,
+      "total_prompt_tokens": 99245,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 99245,
+      "total_lcp_cached_tokens": 81053,
+      "total_lcp_uncached_tokens": 18192,
+      "total_completion_tokens": 2091,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.8167,
+      "raw_usage_sample": {
+        "prompt_tokens": 1937,
+        "total_tokens": 2001,
+        "completion_tokens": 64,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "compact_calls": 0,
+      "first_compact_usage_pct": null,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 0,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 0,
+      "repeated_tool_calls": 0,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 1813,
+          "cached_tok": 0,
+          "comp_tok": 44,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"pattern\":\"class ServiceApplicationClient\"}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 1937,
+          "cached_tok": 0,
+          "comp_tok": 64,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":120,\"path\":\"oauthlib/oauth2/rfc6749/clients/service_application.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 3599,
+          "cached_tok": 0,
+          "comp_tok": 64,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":157,\"path\":\"oauthlib/oauth2/rfc6749/clients/service_application.py\",\"start_line\":120}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 4171,
+          "cached_tok": 0,
+          "comp_tok": 133,
+          "tools": [
+            "read_file",
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib/oauth2/rfc6749/clients/base.py\"}",
+            "{\"path\":\"tests/oauth2/rfc6749/clients/test_service_application.py\"}"
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 9569,
+          "cached_tok": 0,
+          "comp_tok": 325,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"tests/oauth2/rfc6749/clients/test_service_application.py\",\"pattern\":\"private_key|subject|issuer|audience\"}"
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 11068,
+          "cached_tok": 0,
+          "comp_tok": 149,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"oauthlib\",\"pattern\":\"private_key|subject|issuer|audience\"}"
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 12198,
+          "cached_tok": 0,
+          "comp_tok": 245,
+          "tools": [
+            "git_diff"
+          ],
+          "args": [
+            "{}"
+          ]
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 12257,
+          "cached_tok": 0,
+          "comp_tok": 841,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"    grant_type = 'urn:ietf:params:oauth:grant-type:jwt-bearer'\\n\\n    def __init__(self, client_id,\\n       "
+          ]
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 12827,
+          "cached_tok": 0,
+          "comp_tok": 49,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/oauth2/rfc6749/clients/test_service_application.py\"}"
+          ]
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 13491,
+          "cached_tok": 0,
+          "comp_tok": 32,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests\"}"
+          ]
+        },
+        {
+          "turn": 11,
+          "prompt_tok": 16315,
+          "cached_tok": 0,
+          "comp_tok": 145,
+          "tools": [
+            "submit_done"
+          ],
+          "args": [
+            "{\"summary\":\"Added missing __init__ to ServiceApplicationClient in oauthlib/oauth2/rfc6749/clients/service_application.py"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "swedev_06_andialbrecht_sqlparse",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": true,
+      "score": 1.0,
+      "score_details": {
+        "passed": true,
+        "score": 1.0,
+        "f2p_ok": true,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": ""
+      },
+      "turns": 17,
+      "vllm_calls": 17,
+      "wall_s": 32.81,
+      "total_prompt_tokens": 155833,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 155833,
+      "total_lcp_cached_tokens": 134208,
+      "total_lcp_uncached_tokens": 21625,
+      "total_completion_tokens": 1974,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.8612,
+      "raw_usage_sample": {
+        "prompt_tokens": 3676,
+        "total_tokens": 3742,
+        "completion_tokens": 66,
+        "completion_tokens_details": {
+          "reasoning_tokens": 18
+        }
+      },
+      "compact_calls": 0,
+      "first_compact_usage_pct": null,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 0,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 0,
+      "repeated_tool_calls": 4,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 2329,
+          "cached_tok": 0,
+          "comp_tok": 66,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":420,\"path\":\"sqlparse/engine/grouping.py\",\"start_line\":330}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 3676,
+          "cached_tok": 0,
+          "comp_tok": 66,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/engine\",\"pattern\":\"def recurse\"}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 3759,
+          "cached_tok": 0,
+          "comp_tok": 33,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"pattern\":\"recurse\"}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 4107,
+          "cached_tok": 0,
+          "comp_tok": 53,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":90,\"path\":\"sqlparse/utils.py\",\"start_line\":55}"
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 4585,
+          "cached_tok": 0,
+          "comp_tok": 325,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":485,\"path\":\"sqlparse/engine/grouping.py\",\"start_line\":417}"
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 5368,
+          "cached_tok": 0,
+          "comp_tok": 245,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":245,\"path\":\"sqlparse/engine/grouping.py\",\"start_line\":225}"
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 5787,
+          "cached_tok": 0,
+          "comp_tok": 410,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"@recurse(sql.Identifier)\\ndef group_order(tlist):\\n    \\\"\\\"\\\"Group together Identifier and Asc/Desc token\\\"\\"
+          ]
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 5965,
+          "cached_tok": 0,
+          "comp_tok": 62,
+          "tools": [
+            "list_files"
+          ],
+          "args": [
+            "{\"subdir\":\".\"}"
+          ]
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 6709,
+          "cached_tok": 0,
+          "comp_tok": 165,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"@recurse(sql.Identifier)\\ndef group_order(tlist):\\n    \\\"\\\"\\\"Group together Identifier and Asc/Desc token\\\"\\"
+          ]
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 6883,
+          "cached_tok": 0,
+          "comp_tok": 32,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests\"}"
+          ]
+        },
+        {
+          "turn": 11,
+          "prompt_tok": 9810,
+          "cached_tok": 0,
+          "comp_tok": 63,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_grouping.py\"}"
+          ]
+        },
+        {
+          "turn": 12,
+          "prompt_tok": 12818,
+          "cached_tok": 0,
+          "comp_tok": 73,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_grouping.py::test_grouping_nested_identifier_with_order\"}"
+          ]
+        },
+        {
+          "turn": 13,
+          "prompt_tok": 13065,
+          "cached_tok": 0,
+          "comp_tok": 61,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests\"}"
+          ]
+        },
+        {
+          "turn": 14,
+          "prompt_tok": 15992,
+          "cached_tok": 0,
+          "comp_tok": 72,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_grouping.py::test_grouping_nested_identifier_with_order\"}"
+          ]
+        },
+        {
+          "turn": 15,
+          "prompt_tok": 16239,
+          "cached_tok": 0,
+          "comp_tok": 58,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_grouping.py\"}"
+          ]
+        },
+        {
+          "turn": 16,
+          "prompt_tok": 19247,
+          "cached_tok": 0,
+          "comp_tok": 72,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_grouping.py::test_grouping_nested_identifier_with_order\"}"
+          ]
+        },
+        {
+          "turn": 17,
+          "prompt_tok": 19494,
+          "cached_tok": 0,
+          "comp_tok": 118,
+          "tools": [
+            "submit_done"
+          ],
+          "args": [
+            "{\"summary\":\"Fixed group_order() in sqlparse/engine/grouping.py by adding the @recurse(sql.Identifier) decorator so neste"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "swedev_07_andialbrecht_sqlparse",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": false,
+      "score": 0.0,
+      "score_details": {
+        "passed": false,
+        "score": 0.0,
+        "f2p_ok": false,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": "n' object has no attribute 'get_window'\n=========================== short test summary info ============================\nFAILED tests/test_grouping.py::test_grouping_identifier_function - AssertionE...\nFAILED tests/test_grouping.py::test_grouping_function - AttributeError: 'Func...\n2 failed in 0.30s"
+      },
+      "turns": 25,
+      "vllm_calls": 25,
+      "wall_s": 29.44,
+      "total_prompt_tokens": 389277,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 389277,
+      "total_lcp_cached_tokens": 348457,
+      "total_lcp_uncached_tokens": 40820,
+      "total_completion_tokens": 1891,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.8951,
+      "raw_usage_sample": {
+        "prompt_tokens": 7439,
+        "total_tokens": 7499,
+        "completion_tokens": 60,
+        "completion_tokens_details": {
+          "reasoning_tokens": 17
+        }
+      },
+      "compact_calls": 1,
+      "first_compact_usage_pct": 87.1,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 1,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 0,
+      "repeated_tool_calls": 2,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 6695,
+          "cached_tok": 0,
+          "comp_tok": 43,
+          "tools": [
+            "list_files"
+          ],
+          "args": [
+            "{\"subdir\":\".\"}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 7439,
+          "cached_tok": 0,
+          "comp_tok": 60,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/engine/grouping.py\"}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 10308,
+          "cached_tok": 0,
+          "comp_tok": 69,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":400,\"path\":\"sqlparse/engine/grouping.py\",\"start_line\":228}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 12797,
+          "cached_tok": 0,
+          "comp_tok": 67,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_parse.py\"}"
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 15500,
+          "cached_tok": 0,
+          "comp_tok": 52,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_grouping.py\"}"
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 18449,
+          "cached_tok": 0,
+          "comp_tok": 55,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_grouping.py\"}"
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 21399,
+          "cached_tok": 0,
+          "comp_tok": 77,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_grouping.py -q --tb=no -rf\"}"
+          ]
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 21698,
+          "cached_tok": 0,
+          "comp_tok": 81,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"tests/test_grouping.py\",\"pattern\":\"test_grouping_identifier_function|test_grouping_function\"}"
+          ]
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 21856,
+          "cached_tok": 0,
+          "comp_tok": 55,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":200,\"path\":\"tests/test_grouping.py\",\"start_line\":170}"
+          ]
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 22573,
+          "cached_tok": 0,
+          "comp_tok": 55,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":410,\"path\":\"tests/test_grouping.py\",\"start_line\":380}"
+          ]
+        },
+        {
+          "turn": 11,
+          "prompt_tok": 23160,
+          "cached_tok": 0,
+          "comp_tok": 74,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/sql.py\"}"
+          ]
+        },
+        {
+          "turn": 12,
+          "prompt_tok": 25831,
+          "cached_tok": 0,
+          "comp_tok": 243,
+          "tools": [
+            "pin_ledger"
+          ],
+          "args": [
+            "{\"active_rules\":\"Do not modify tests/. Fix bug in sqlparse/engine/grouping.py (and sql.py if needed).\",\"key_findings\":\"B"
+          ]
+        },
+        {
+          "turn": 13,
+          "prompt_tok": 26300,
+          "cached_tok": 0,
+          "comp_tok": 160,
+          "tools": [
+            "collapse_tail"
+          ],
+          "args": [
+            "{\"from_event_id\":1,\"summary_text\":\"Explored repo. Bug: window functions in SELECT not grouped. Failing tests: test_group"
+          ]
+        },
+        {
+          "turn": 14,
+          "prompt_tok": 6849,
+          "cached_tok": 0,
+          "comp_tok": 43,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"pattern\":\"OVER\"}"
+          ]
+        },
+        {
+          "turn": 15,
+          "prompt_tok": 7135,
+          "cached_tok": 0,
+          "comp_tok": 73,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":120,\"path\":\"sqlparse/engine/grouping.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 16,
+          "prompt_tok": 8655,
+          "cached_tok": 0,
+          "comp_tok": 56,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":420,\"path\":\"sqlparse/engine/grouping.py\",\"start_line\":120}"
+          ]
+        },
+        {
+          "turn": 17,
+          "prompt_tok": 11628,
+          "cached_tok": 0,
+          "comp_tok": 56,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":466,\"path\":\"sqlparse/engine/grouping.py\",\"start_line\":342}"
+          ]
+        },
+        {
+          "turn": 18,
+          "prompt_tok": 13240,
+          "cached_tok": 0,
+          "comp_tok": 71,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"tests/test_grouping.py\",\"pattern\":\"OVER|window|ROW_NUMBER\"}"
+          ]
+        },
+        {
+          "turn": 19,
+          "prompt_tok": 13386,
+          "cached_tok": 0,
+          "comp_tok": 55,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":200,\"path\":\"tests/test_grouping.py\",\"start_line\":170}"
+          ]
+        },
+        {
+          "turn": 20,
+          "prompt_tok": 14103,
+          "cached_tok": 0,
+          "comp_tok": 55,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":410,\"path\":\"tests/test_grouping.py\",\"start_line\":370}"
+          ]
+        },
+        {
+          "turn": 21,
+          "prompt_tok": 14873,
+          "cached_tok": 0,
+          "comp_tok": 70,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse\",\"pattern\":\"class Over|get_window|Over\"}"
+          ]
+        },
+        {
+          "turn": 22,
+          "prompt_tok": 14964,
+          "cached_tok": 0,
+          "comp_tok": 81,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/sql.py\",\"pattern\":\"class Function|class Identifier|class IdentifierList|class Parenthesis\"}"
+          ]
+        },
+        {
+          "turn": 23,
+          "prompt_tok": 15131,
+          "cached_tok": 0,
+          "comp_tok": 53,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":700,\"path\":\"sqlparse/sql.py\",\"start_line\":440}"
+          ]
+        },
+        {
+          "turn": 24,
+          "prompt_tok": 17501,
+          "cached_tok": 0,
+          "comp_tok": 134,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/sql.py\",\"pattern\":\"NameAliasMixin|get_alias|get_name\"}"
+          ]
+        },
+        {
+          "turn": 25,
+          "prompt_tok": 17807,
+          "cached_tok": 0,
+          "comp_tok": 53,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":60,\"path\":\"sqlparse/sql.py\",\"start_line\":1}"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "swedev_08_andialbrecht_7xvn7z7x",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": false,
+      "score": 0.0,
+      "score_details": {
+        "passed": false,
+        "score": 0.0,
+        "f2p_ok": false,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": "ut truncated, use '-vv' to show\n=========================== short test summary info ============================\nFAILED tests/test_format.py::TestFormatReindentAligned::test_group_by - Asser...\nFAILED tests/test_format.py::TestFormatReindentAligned::test_group_by_subquery\n2 failed, 5 passed in 0.14s"
+      },
+      "turns": 25,
+      "vllm_calls": 25,
+      "wall_s": 106.11,
+      "total_prompt_tokens": 311072,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 311072,
+      "total_lcp_cached_tokens": 288175,
+      "total_lcp_uncached_tokens": 22897,
+      "total_completion_tokens": 12239,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.9264,
+      "raw_usage_sample": {
+        "prompt_tokens": 2933,
+        "total_tokens": 3005,
+        "completion_tokens": 72,
+        "completion_tokens_details": {
+          "reasoning_tokens": 12
+        }
+      },
+      "compact_calls": 0,
+      "first_compact_usage_pct": null,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 0,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 0,
+      "repeated_tool_calls": 1,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 1866,
+          "cached_tok": 0,
+          "comp_tok": 76,
+          "tools": [
+            "grep_repo",
+            "list_files"
+          ],
+          "args": [
+            "{\"pattern\":\"_process_default\"}",
+            "{\"subdir\":\".\"}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 2933,
+          "cached_tok": 0,
+          "comp_tok": 72,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":200,\"path\":\"sqlparse/filters/aligned_indent.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 4831,
+          "cached_tok": 0,
+          "comp_tok": 101,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":260,\"path\":\"sqlparse/filters/reindent.py\",\"start_line\":180}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 5988,
+          "cached_tok": 0,
+          "comp_tok": 419,
+          "tools": [
+            "git_diff"
+          ],
+          "args": [
+            "{}"
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 6047,
+          "cached_tok": 0,
+          "comp_tok": 330,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"pattern\":\"def get_sublists|def get_identifiers|def get_cases\"}"
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 6187,
+          "cached_tok": 0,
+          "comp_tok": 321,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":260,\"path\":\"sqlparse/sql.py\",\"start_line\":215}"
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 6768,
+          "cached_tok": 0,
+          "comp_tok": 289,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_format.py\"}"
+          ]
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 9423,
+          "cached_tok": 0,
+          "comp_tok": 352,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/filters/aligned_indent.py\",\"pattern\":\"_split_statements|_split_kwds\"}"
+          ]
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 9537,
+          "cached_tok": 0,
+          "comp_tok": 877,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/filters/aligned_indent.py\",\"pattern\":\"get_sublists|_process_default|_split_kwds\"}"
+          ]
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 9790,
+          "cached_tok": 0,
+          "comp_tok": 633,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"    def _process_default(self, tlist):\\n        self._split_kwds(tlist)\\n        for sgroup in tlist.get_sub"
+          ]
+        },
+        {
+          "turn": 11,
+          "prompt_tok": 10131,
+          "cached_tok": 0,
+          "comp_tok": 38,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_format.py\"}"
+          ]
+        },
+        {
+          "turn": 12,
+          "prompt_tok": 12658,
+          "cached_tok": 0,
+          "comp_tok": 80,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_format.py::TestFormatReindentAligned::test_group_by\"}"
+          ]
+        },
+        {
+          "turn": 13,
+          "prompt_tok": 13120,
+          "cached_tok": 0,
+          "comp_tok": 53,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_format.py::TestFormatReindentAligned::test_group_by -vv\"}"
+          ]
+        },
+        {
+          "turn": 14,
+          "prompt_tok": 14229,
+          "cached_tok": 0,
+          "comp_tok": 1526,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":330,\"path\":\"tests/test_format.py\",\"start_line\":270}"
+          ]
+        },
+        {
+          "turn": 15,
+          "prompt_tok": 15102,
+          "cached_tok": 0,
+          "comp_tok": 966,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/filters/aligned_indent.py\",\"pattern\":\"_process_identifierlist|_process_case|_process_parenthesis\"}"
+          ]
+        },
+        {
+          "turn": 16,
+          "prompt_tok": 15292,
+          "cached_tok": 0,
+          "comp_tok": 746,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":120,\"path\":\"sqlparse/engine/grouping.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 17,
+          "prompt_tok": 16812,
+          "cached_tok": 0,
+          "comp_tok": 638,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/sql.py\",\"pattern\":\"class IdentifierList|class Identifier|class Parenthesis|class Case\"}"
+          ]
+        },
+        {
+          "turn": 18,
+          "prompt_tok": 16974,
+          "cached_tok": 0,
+          "comp_tok": 53,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":500,\"path\":\"sqlparse/sql.py\",\"start_line\":448}"
+          ]
+        },
+        {
+          "turn": 19,
+          "prompt_tok": 17767,
+          "cached_tok": 0,
+          "comp_tok": 1558,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/engine/grouping.py\",\"pattern\":\"group_by|GroupBy|order_by|OrderBy\"}"
+          ]
+        },
+        {
+          "turn": 20,
+          "prompt_tok": 17875,
+          "cached_tok": 0,
+          "comp_tok": 50,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/engine/grouping.py\",\"pattern\":\"def group_\"}"
+          ]
+        },
+        {
+          "turn": 21,
+          "prompt_tok": 18492,
+          "cached_tok": 0,
+          "comp_tok": 56,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":410,\"path\":\"sqlparse/engine/grouping.py\",\"start_line\":380}"
+          ]
+        },
+        {
+          "turn": 22,
+          "prompt_tok": 19045,
+          "cached_tok": 0,
+          "comp_tok": 460,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":60,\"path\":\"sqlparse/utils.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 23,
+          "prompt_tok": 19876,
+          "cached_tok": 0,
+          "comp_tok": 1307,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/filters/aligned_indent.py\",\"pattern\":\"def nl|def _process_default|def _split_kwds|def _next_token\"}"
+          ]
+        },
+        {
+          "turn": 24,
+          "prompt_tok": 20100,
+          "cached_tok": 0,
+          "comp_tok": 1181,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/filters/aligned_indent.py\",\"pattern\":\"def _process_default\"}"
+          ]
+        },
+        {
+          "turn": 25,
+          "prompt_tok": 20229,
+          "cached_tok": 0,
+          "comp_tok": 57,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":130,\"path\":\"sqlparse/filters/aligned_indent.py\",\"start_line\":99}"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "swedev_09_andialbrecht_hjydtpc9",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": false,
+      "score": 0.0,
+      "score_details": {
+        "passed": false,
+        "score": 0.0,
+        "f2p_ok": false,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": "matReindentAligned::test_group_by - Asser...\nFAILED tests/test_format.py::TestFormatReindentAligned::test_group_by_subquery\nFAILED tests/test_format.py::TestFormatReindentAligned::test_window_functions\nFAILED tests/test_format.py::TestFormatReindent::test_stmts - AssertionError:...\n6 failed in 0.20s"
+      },
+      "turns": 25,
+      "vllm_calls": 25,
+      "wall_s": 31.26,
+      "total_prompt_tokens": 415673,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 415673,
+      "total_lcp_cached_tokens": 378572,
+      "total_lcp_uncached_tokens": 37101,
+      "total_completion_tokens": 2303,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.9107,
+      "raw_usage_sample": {
+        "prompt_tokens": 2764,
+        "total_tokens": 2884,
+        "completion_tokens": 120,
+        "completion_tokens_details": {
+          "reasoning_tokens": 37
+        }
+      },
+      "compact_calls": 1,
+      "first_compact_usage_pct": 86.6,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 0,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 0,
+      "repeated_tool_calls": 2,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 2020,
+          "cached_tok": 0,
+          "comp_tok": 42,
+          "tools": [
+            "list_files"
+          ],
+          "args": [
+            "{\"subdir\":\".\"}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 2764,
+          "cached_tok": 0,
+          "comp_tok": 120,
+          "tools": [
+            "read_file",
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/filters/reindent.py\"}",
+            "{\"path\":\"sqlparse/filters/aligned_indent.py\"}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 7515,
+          "cached_tok": 0,
+          "comp_tok": 100,
+          "tools": [
+            "read_file",
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/formatter.py\"}",
+            "{\"path\":\"sqlparse/engine/statement_splitter.py\"}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 11615,
+          "cached_tok": 0,
+          "comp_tok": 53,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_format.py\"}"
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 14413,
+          "cached_tok": 0,
+          "comp_tok": 91,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"tests/test_format.py\",\"pattern\":\"test_basic|test_joins|test_group_by|test_window_functions|test_stmts\"}"
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 14662,
+          "cached_tok": 0,
+          "comp_tok": 54,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":400,\"path\":\"tests/test_format.py\",\"start_line\":160}"
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 17397,
+          "cached_tok": 0,
+          "comp_tok": 120,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_format.py::TestFormatReindent::test_stmts\"}"
+          ]
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 17795,
+          "cached_tok": 0,
+          "comp_tok": 108,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":260,\"path\":\"sqlparse/filters/reindent.py\",\"start_line\":185}"
+          ]
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 18813,
+          "cached_tok": 0,
+          "comp_tok": 80,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":260,\"path\":\"sqlparse/formatter.py\",\"start_line\":185}"
+          ]
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 19127,
+          "cached_tok": 0,
+          "comp_tok": 58,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/engine/filter_stack.py\"}"
+          ]
+        },
+        {
+          "turn": 11,
+          "prompt_tok": 19674,
+          "cached_tok": 0,
+          "comp_tok": 62,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse\",\"pattern\":\"def format\"}"
+          ]
+        },
+        {
+          "turn": 12,
+          "prompt_tok": 19769,
+          "cached_tok": 0,
+          "comp_tok": 39,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/__init__.py\"}"
+          ]
+        },
+        {
+          "turn": 13,
+          "prompt_tok": 20657,
+          "cached_tok": 0,
+          "comp_tok": 126,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":400,\"path\":\"tests/test_format.py\",\"start_line\":378}"
+          ]
+        },
+        {
+          "turn": 14,
+          "prompt_tok": 21076,
+          "cached_tok": 0,
+          "comp_tok": 160,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse\",\"pattern\":\"join\"}"
+          ]
+        },
+        {
+          "turn": 15,
+          "prompt_tok": 21715,
+          "cached_tok": 0,
+          "comp_tok": 135,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/filters/output.py\"}"
+          ]
+        },
+        {
+          "turn": 16,
+          "prompt_tok": 23327,
+          "cached_tok": 0,
+          "comp_tok": 100,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse\",\"pattern\":\"SerializerUnicode\"}"
+          ]
+        },
+        {
+          "turn": 17,
+          "prompt_tok": 23515,
+          "cached_tok": 0,
+          "comp_tok": 55,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":200,\"path\":\"sqlparse/filters/others.py\",\"start_line\":150}"
+          ]
+        },
+        {
+          "turn": 18,
+          "prompt_tok": 23847,
+          "cached_tok": 0,
+          "comp_tok": 55,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":150,\"path\":\"sqlparse/filters/others.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 19,
+          "prompt_tok": 26153,
+          "cached_tok": 0,
+          "comp_tok": 197,
+          "tools": [
+            "collapse_tail"
+          ],
+          "args": [
+            "{\"from_event_id\":4,\"summary_text\":\"Read reindent.py, aligned_indent.py, formatter.py, filter_stack.py, others.py, __init"
+          ]
+        },
+        {
+          "turn": 20,
+          "prompt_tok": 11771,
+          "cached_tok": 0,
+          "comp_tok": 94,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"tests/test_format.py\",\"pattern\":\"test_stmts|test_basic|test_joins|test_group_by|test_window\"}"
+          ]
+        },
+        {
+          "turn": 21,
+          "prompt_tok": 12018,
+          "cached_tok": 0,
+          "comp_tok": 54,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":420,\"path\":\"tests/test_format.py\",\"start_line\":160}"
+          ]
+        },
+        {
+          "turn": 22,
+          "prompt_tok": 14753,
+          "cached_tok": 0,
+          "comp_tok": 54,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":420,\"path\":\"tests/test_format.py\",\"start_line\":370}"
+          ]
+        },
+        {
+          "turn": 23,
+          "prompt_tok": 15650,
+          "cached_tok": 0,
+          "comp_tok": 80,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_format.py::TestFormatReindentAligned::test_basic tests/test_format.py::TestFormatReindent::test_st"
+          ]
+        },
+        {
+          "turn": 24,
+          "prompt_tok": 16297,
+          "cached_tok": 0,
+          "comp_tok": 148,
+          "tools": [
+            "read_file",
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/engine/filter_stack.py\"}",
+            "{\"path\":\"sqlparse/filters/others.py\"}"
+          ]
+        },
+        {
+          "turn": 25,
+          "prompt_tok": 19330,
+          "cached_tok": 0,
+          "comp_tok": 118,
+          "tools": [
+            "read_file",
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":220,\"path\":\"sqlparse/formatter.py\",\"start_line\":185}",
+            "{\"path\":\"sqlparse/__init__.py\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "swedev_10_andialbrecht_ekbczb62",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": false,
+      "score": 0.0,
+      "score_details": {
+        "passed": false,
+        "score": 0.0,
+        "f2p_ok": false,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": "_list_with_wrap_after\nFAILED tests/test_format.py::TestFormatReindent::test_identifier_list_comment_first\nFAILED tests/test_format.py::TestFormatReindent::test_long_identifier_list_with_functions\nFAILED tests/test_format.py::TestFormatReindent::test_nested_identifier_list\n7 failed, 5 passed in 0.18s"
+      },
+      "turns": 25,
+      "vllm_calls": 25,
+      "wall_s": 98.26,
+      "total_prompt_tokens": 275943,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 275943,
+      "total_lcp_cached_tokens": 254750,
+      "total_lcp_uncached_tokens": 21193,
+      "total_completion_tokens": 11016,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.9232,
+      "raw_usage_sample": {
+        "prompt_tokens": 2659,
+        "total_tokens": 2711,
+        "completion_tokens": 52,
+        "completion_tokens_details": {
+          "reasoning_tokens": 9
+        }
+      },
+      "compact_calls": 0,
+      "first_compact_usage_pct": null,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 0,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 1,
+      "repeated_tool_calls": 2,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 1915,
+          "cached_tok": 0,
+          "comp_tok": 42,
+          "tools": [
+            "list_files"
+          ],
+          "args": [
+            "{\"subdir\":\".\"}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 2659,
+          "cached_tok": 0,
+          "comp_tok": 52,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/filters/reindent.py\"}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 5379,
+          "cached_tok": 0,
+          "comp_tok": 58,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"pattern\":\"_get_offset\"}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 5641,
+          "cached_tok": 0,
+          "comp_tok": 282,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":260,\"path\":\"sqlparse/filters/reindent.py\",\"start_line\":180}"
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 6708,
+          "cached_tok": 0,
+          "comp_tok": 113,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/utils.py\",\"pattern\":\"def offset|def indent\"}"
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 6827,
+          "cached_tok": 0,
+          "comp_tok": 53,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":140,\"path\":\"sqlparse/utils.py\",\"start_line\":100}"
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 7133,
+          "cached_tok": 0,
+          "comp_tok": 164,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"tests\",\"pattern\":\"_get_offset|get_offset\"}"
+          ]
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 7223,
+          "cached_tok": 0,
+          "comp_tok": 243,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse\",\"pattern\":\"def _get_offset|_get_offset\"}"
+          ]
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 7500,
+          "cached_tok": 0,
+          "comp_tok": 256,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_format.py\"}"
+          ]
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 10186,
+          "cached_tok": 0,
+          "comp_tok": 161,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse\",\"pattern\":\"def get_offset|offset\\\\(\"}"
+          ]
+        },
+        {
+          "turn": 11,
+          "prompt_tok": 10612,
+          "cached_tok": 0,
+          "comp_tok": 231,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/sql.py\",\"pattern\":\"get_token_at_offset|def flatten|def get_identifiers\"}"
+          ]
+        },
+        {
+          "turn": 12,
+          "prompt_tok": 10779,
+          "cached_tok": 0,
+          "comp_tok": 53,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":230,\"path\":\"sqlparse/sql.py\",\"start_line\":180}"
+          ]
+        },
+        {
+          "turn": 13,
+          "prompt_tok": 11505,
+          "cached_tok": 0,
+          "comp_tok": 566,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_format.py::TestFormatReindent::test_parenthesis\"}"
+          ]
+        },
+        {
+          "turn": 14,
+          "prompt_tok": 12230,
+          "cached_tok": 0,
+          "comp_tok": 598,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":30,\"path\":\"sqlparse/filters/reindent.py\",\"start_line\":12}"
+          ]
+        },
+        {
+          "turn": 15,
+          "prompt_tok": 12644,
+          "cached_tok": 0,
+          "comp_tok": 1145,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"    def _flatten_up_to_token(self, token):\\n        \\\"\\\"\\\"Yields all tokens up to token but excluding curren"
+          ]
+        },
+        {
+          "turn": 16,
+          "prompt_tok": 13042,
+          "cached_tok": 0,
+          "comp_tok": 88,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/filters/reindent.py\",\"pattern\":\"_flatten_up_to_token\"}"
+          ]
+        },
+        {
+          "turn": 17,
+          "prompt_tok": 13154,
+          "cached_tok": 0,
+          "comp_tok": 115,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":40,\"path\":\"sqlparse/filters/reindent.py\",\"start_line\":29}"
+          ]
+        },
+        {
+          "turn": 18,
+          "prompt_tok": 13385,
+          "cached_tok": 0,
+          "comp_tok": 270,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        for t in self._curr_stmt.flatten():\\n            if t == token:\\n                break\\n            "
+          ]
+        },
+        {
+          "turn": 19,
+          "prompt_tok": 13642,
+          "cached_tok": 0,
+          "comp_tok": 38,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_format.py\"}"
+          ]
+        },
+        {
+          "turn": 20,
+          "prompt_tok": 16424,
+          "cached_tok": 0,
+          "comp_tok": 644,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/sql.py\",\"pattern\":\"__eq__|def __hash__\"}"
+          ]
+        },
+        {
+          "turn": 21,
+          "prompt_tok": 16555,
+          "cached_tok": 0,
+          "comp_tok": 56,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/sql.py\",\"pattern\":\"def __eq__|def __hash__|class Token\"}"
+          ]
+        },
+        {
+          "turn": 22,
+          "prompt_tok": 16669,
+          "cached_tok": 0,
+          "comp_tok": 53,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":100,\"path\":\"sqlparse/sql.py\",\"start_line\":40}"
+          ]
+        },
+        {
+          "turn": 23,
+          "prompt_tok": 17574,
+          "cached_tok": 0,
+          "comp_tok": 918,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_format.py::TestFormatReindent::test_parenthesis\"}"
+          ]
+        },
+        {
+          "turn": 24,
+          "prompt_tok": 17999,
+          "cached_tok": 0,
+          "comp_tok": 2257,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":430,\"path\":\"tests/test_format.py\",\"start_line\":405}"
+          ]
+        },
+        {
+          "turn": 25,
+          "prompt_tok": 18558,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"sqlparse/filters/reindent.py\",\""
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "swedev_11_lepture_nchqtd2e",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": false,
+      "score": 0.0,
+      "score_details": {
+        "passed": false,
+        "score": 0.0,
+        "f2p_ok": false,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": "math::test_inline_math_001 - Assert...\nFAILED tests/test_plugins.py::TestPlugin2_spoiler::test_inline_spoiler_001 - ...\nFAILED tests/test_plugins.py::TestPlugin2_spoiler::test_inline_spoiler_002 - ...\nFAILED tests/test_plugins.py::TestPlugin2_spoiler::test_inline_spoiler_003 - ...\n10 failed in 0.09s"
+      },
+      "turns": 25,
+      "vllm_calls": 25,
+      "wall_s": 177.53,
+      "total_prompt_tokens": 383438,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 383438,
+      "total_lcp_cached_tokens": 355322,
+      "total_lcp_uncached_tokens": 28116,
+      "total_completion_tokens": 26113,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.9267,
+      "raw_usage_sample": {
+        "prompt_tokens": 3086,
+        "total_tokens": 3144,
+        "completion_tokens": 58,
+        "completion_tokens_details": {
+          "reasoning_tokens": 13
+        }
+      },
+      "compact_calls": 1,
+      "first_compact_usage_pct": 83.8,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 0,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 0,
+      "repeated_tool_calls": 1,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 1871,
+          "cached_tok": 0,
+          "comp_tok": 42,
+          "tools": [
+            "list_files"
+          ],
+          "args": [
+            "{\"subdir\":\".\"}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 3086,
+          "cached_tok": 0,
+          "comp_tok": 58,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune/plugins/speedup.py\"}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 3666,
+          "cached_tok": 0,
+          "comp_tok": 62,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune/inline_parser.py\"}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 6962,
+          "cached_tok": 0,
+          "comp_tok": 95,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune\",\"pattern\":\"def parse_linebreak|def parse_softbreak|def process_text|def parse_text\"}"
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 7250,
+          "cached_tok": 0,
+          "comp_tok": 57,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":380,\"path\":\"src/mistune/inline_parser.py\",\"start_line\":300}"
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 8463,
+          "cached_tok": 0,
+          "comp_tok": 554,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune/renderers\",\"pattern\":\"linebreak|softbreak\"}"
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 8820,
+          "cached_tok": 0,
+          "comp_tok": 496,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune/renderers/html.py\"}"
+          ]
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 10950,
+          "cached_tok": 0,
+          "comp_tok": 568,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune/core.py\"}"
+          ]
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 13704,
+          "cached_tok": 0,
+          "comp_tok": 71,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune\",\"pattern\":\"hard_wrap\"}"
+          ]
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 13985,
+          "cached_tok": 0,
+          "comp_tok": 2333,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"tests\",\"pattern\":\"speedup\"}"
+          ]
+        },
+        {
+          "turn": 11,
+          "prompt_tok": 14121,
+          "cached_tok": 0,
+          "comp_tok": 54,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":60,\"path\":\"tests/test_misc.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 12,
+          "prompt_tok": 15146,
+          "cached_tok": 0,
+          "comp_tok": 427,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune/markdown.py\"}"
+          ]
+        },
+        {
+          "turn": 13,
+          "prompt_tok": 16695,
+          "cached_tok": 0,
+          "comp_tok": 72,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune/block_parser.py\"}"
+          ]
+        },
+        {
+          "turn": 14,
+          "prompt_tok": 20019,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 15,
+          "prompt_tok": 20050,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 16,
+          "prompt_tok": 20081,
+          "cached_tok": 0,
+          "comp_tok": 1995,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_misc.py::TestMiscCases::test_hard_wrap\"}"
+          ]
+        },
+        {
+          "turn": 17,
+          "prompt_tok": 20496,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 18,
+          "prompt_tok": 20527,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 19,
+          "prompt_tok": 20558,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 20,
+          "prompt_tok": 20589,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 21,
+          "prompt_tok": 20620,
+          "cached_tok": 0,
+          "comp_tok": 1630,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_misc.py::TestMiscCases::test_hard_wrap\"}"
+          ]
+        },
+        {
+          "turn": 22,
+          "prompt_tok": 21035,
+          "cached_tok": 0,
+          "comp_tok": 1527,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_plugins.py\"}"
+          ]
+        },
+        {
+          "turn": 23,
+          "prompt_tok": 24172,
+          "cached_tok": 0,
+          "comp_tok": 65,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"tests/test_plugins.py\"}"
+          ]
+        },
+        {
+          "turn": 24,
+          "prompt_tok": 25249,
+          "cached_tok": 0,
+          "comp_tok": 202,
+          "tools": [
+            "git_diff"
+          ],
+          "args": [
+            "{}"
+          ]
+        },
+        {
+          "turn": 25,
+          "prompt_tok": 25323,
+          "cached_tok": 0,
+          "comp_tok": 445,
+          "tools": [
+            "collapse_tail"
+          ],
+          "args": [
+            "{\"from_event_id\":5,\"summary_text\":\"Findings: speedup plugin (src/mistune/plugins/speedup.py) registers a custom 'text' i"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "swedev_12_lepture_t9p53fed",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": false,
+      "score": 0.0,
+      "score_details": {
+        "passed": false,
+        "score": 0.0,
+        "f2p_ok": false,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": "ective_fenced_toc::test_complex_001\nFAILED tests/test_directives.py::TestDirective_fenced_toc::test_html_in_heading_001\nFAILED tests/test_directives.py::TestDirective_fenced_toc::test_insane_001 - ...\nFAILED tests/test_directives.py::TestDirective_fenced_toc::test_insane_002 - ...\n12 failed in 0.09s"
+      },
+      "turns": 25,
+      "vllm_calls": 25,
+      "wall_s": 268.88,
+      "total_prompt_tokens": 231637,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 231637,
+      "total_lcp_cached_tokens": 218383,
+      "total_lcp_uncached_tokens": 13254,
+      "total_completion_tokens": 44334,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.9428,
+      "raw_usage_sample": {
+        "prompt_tokens": 3061,
+        "total_tokens": 3119,
+        "completion_tokens": 58,
+        "completion_tokens_details": {
+          "reasoning_tokens": 16
+        }
+      },
+      "compact_calls": 0,
+      "first_compact_usage_pct": null,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 0,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 0,
+      "repeated_tool_calls": 0,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 1846,
+          "cached_tok": 0,
+          "comp_tok": 42,
+          "tools": [
+            "list_files"
+          ],
+          "args": [
+            "{\"subdir\":\".\"}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 3061,
+          "cached_tok": 0,
+          "comp_tok": 58,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune/toc.py\"}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 4489,
+          "cached_tok": 0,
+          "comp_tok": 64,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"tests\",\"pattern\":\"render_toc_ul|toc_items\"}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 4628,
+          "cached_tok": 0,
+          "comp_tok": 39,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"tests/test_hooks.py\"}"
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 5009,
+          "cached_tok": 0,
+          "comp_tok": 41,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"tests/fixtures/hook_toc.txt\"}"
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 6605,
+          "cached_tok": 0,
+          "comp_tok": 51,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_hooks.py\"}"
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 10091,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 10122,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 10153,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 10184,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 11,
+          "prompt_tok": 10215,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 12,
+          "prompt_tok": 10246,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 13,
+          "prompt_tok": 10277,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 14,
+          "prompt_tok": 10308,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 15,
+          "prompt_tok": 10339,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 16,
+          "prompt_tok": 10370,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 17,
+          "prompt_tok": 10401,
+          "cached_tok": 0,
+          "comp_tok": 459,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"tests/__init__.py\"}"
+          ]
+        },
+        {
+          "turn": 18,
+          "prompt_tok": 10924,
+          "cached_tok": 0,
+          "comp_tok": 60,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"tests/fixtures/__init__.py\"}"
+          ]
+        },
+        {
+          "turn": 19,
+          "prompt_tok": 11674,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 20,
+          "prompt_tok": 11705,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 21,
+          "prompt_tok": 11736,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 22,
+          "prompt_tok": 11767,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 23,
+          "prompt_tok": 11798,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 24,
+          "prompt_tok": 11829,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 25,
+          "prompt_tok": 11860,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        }
+      ]
+    },
+    {
+      "task_id": "swedev_13_lepture_ehx5lq6y",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": true,
+      "score": 1.0,
+      "score_details": {
+        "passed": true,
+        "score": 1.0,
+        "f2p_ok": true,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": ""
+      },
+      "turns": 10,
+      "vllm_calls": 10,
+      "wall_s": 14.79,
+      "total_prompt_tokens": 79215,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 79215,
+      "total_lcp_cached_tokens": 63558,
+      "total_lcp_uncached_tokens": 15657,
+      "total_completion_tokens": 1489,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.8023,
+      "raw_usage_sample": {
+        "prompt_tokens": 3028,
+        "total_tokens": 3133,
+        "completion_tokens": 105,
+        "completion_tokens_details": {
+          "reasoning_tokens": 23
+        }
+      },
+      "compact_calls": 0,
+      "first_compact_usage_pct": null,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 0,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 0,
+      "repeated_tool_calls": 0,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 1813,
+          "cached_tok": 0,
+          "comp_tok": 42,
+          "tools": [
+            "list_files"
+          ],
+          "args": [
+            "{\"subdir\":\".\"}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 3028,
+          "cached_tok": 0,
+          "comp_tok": 105,
+          "tools": [
+            "read_file",
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune/__init__.py\"}",
+            "{\"path\":\"src/mistune/markdown.py\"}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 5774,
+          "cached_tok": 0,
+          "comp_tok": 150,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"src\",\"pattern\":\"None\"}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 7380,
+          "cached_tok": 0,
+          "comp_tok": 331,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_misc.py\"}"
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 8217,
+          "cached_tok": 0,
+          "comp_tok": 119,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":20,\"path\":\"tests/test_misc.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 8563,
+          "cached_tok": 0,
+          "comp_tok": 261,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        if s is None:\\n            s = '\\\\n'\\n\\n        # normalize line separator\\n        s = s.replace('\\"
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 8740,
+          "cached_tok": 0,
+          "comp_tok": 96,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune\",\"pattern\":\"def parse|def __call__|def read\"}"
+          ]
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 10793,
+          "cached_tok": 0,
+          "comp_tok": 200,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune/markdown.py\",\"pattern\":\"s: str\"}"
+          ]
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 10938,
+          "cached_tok": 0,
+          "comp_tok": 75,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests\"}"
+          ]
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 13969,
+          "cached_tok": 0,
+          "comp_tok": 110,
+          "tools": [
+            "submit_done"
+          ],
+          "args": [
+            "{\"summary\":\"Fixed mistune.html(None) regression in src/mistune/markdown.py: Markdown.parse now converts None input to '\\"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "swedev_14_lepture_oxot3e3g",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": false,
+      "score": 0.0,
+      "score_details": {
+        "passed": false,
+        "score": 0.0,
+        "f2p_ok": false,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": "ruby::test_ruby_without_link_004 - ...\nFAILED tests/test_plugins.py::TestPlugin2_ruby::test_ruby_splits_001 - Assert...\nFAILED tests/test_plugins.py::TestPlugin2_ruby::test_ruby_splits_002 - Assert...\nFAILED tests/test_plugins.py::TestPlugin2_ruby::test_ruby_with_link_001 - Ass...\n12 failed in 0.10s"
+      },
+      "turns": 25,
+      "vllm_calls": 25,
+      "wall_s": 56.2,
+      "total_prompt_tokens": 361137,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 361137,
+      "total_lcp_cached_tokens": 320492,
+      "total_lcp_uncached_tokens": 40645,
+      "total_completion_tokens": 6575,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.8875,
+      "raw_usage_sample": {
+        "prompt_tokens": 3119,
+        "total_tokens": 3172,
+        "completion_tokens": 53,
+        "completion_tokens_details": {
+          "reasoning_tokens": 9
+        }
+      },
+      "compact_calls": 1,
+      "first_compact_usage_pct": 87.7,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 0,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 0,
+      "repeated_tool_calls": 3,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 1904,
+          "cached_tok": 0,
+          "comp_tok": 42,
+          "tools": [
+            "list_files"
+          ],
+          "args": [
+            "{\"subdir\":\".\"}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 3119,
+          "cached_tok": 0,
+          "comp_tok": 53,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune/plugins/ruby.py\"}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 4525,
+          "cached_tok": 0,
+          "comp_tok": 113,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"src\",\"pattern\":\"ruby\"}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 5115,
+          "cached_tok": 0,
+          "comp_tok": 101,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune\",\"pattern\":\"def register\"}"
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 5317,
+          "cached_tok": 0,
+          "comp_tok": 55,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":260,\"path\":\"src/mistune/core.py\",\"start_line\":160}"
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 6651,
+          "cached_tok": 0,
+          "comp_tok": 117,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune/plugins/math.py\"}"
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 7672,
+          "cached_tok": 0,
+          "comp_tok": 129,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune/plugins/abbr.py\"}"
+          ]
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 9215,
+          "cached_tok": 0,
+          "comp_tok": 348,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune/renderers\",\"pattern\":\"def render_\"}"
+          ]
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 9504,
+          "cached_tok": 0,
+          "comp_tok": 42,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune/renderers/html.py\"}"
+          ]
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 11634,
+          "cached_tok": 0,
+          "comp_tok": 266,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"tests\",\"pattern\":\"ruby\"}"
+          ]
+        },
+        {
+          "turn": 11,
+          "prompt_tok": 12590,
+          "cached_tok": 0,
+          "comp_tok": 54,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":60,\"path\":\"tests/test_plugins.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 12,
+          "prompt_tok": 13564,
+          "cached_tok": 0,
+          "comp_tok": 397,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_plugins.py -k ruby\"}"
+          ]
+        },
+        {
+          "turn": 13,
+          "prompt_tok": 17577,
+          "cached_tok": 0,
+          "comp_tok": 478,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune/markdown.py\"}"
+          ]
+        },
+        {
+          "turn": 14,
+          "prompt_tok": 19126,
+          "cached_tok": 0,
+          "comp_tok": 493,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_plugins.py -k ruby\"}"
+          ]
+        },
+        {
+          "turn": 15,
+          "prompt_tok": 23139,
+          "cached_tok": 0,
+          "comp_tok": 176,
+          "tools": [
+            "git_diff"
+          ],
+          "args": [
+            "{}"
+          ]
+        },
+        {
+          "turn": 16,
+          "prompt_tok": 23198,
+          "cached_tok": 0,
+          "comp_tok": 593,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune/inline_parser.py\"}"
+          ]
+        },
+        {
+          "turn": 17,
+          "prompt_tok": 26486,
+          "cached_tok": 0,
+          "comp_tok": 841,
+          "tools": [
+            "collapse_tail"
+          ],
+          "args": [
+            "{\"from_event_id\":10,\"summary_text\":\"ruby plugin bug: tests fail because ruby renderer is not registered. ruby.py line 10"
+          ]
+        },
+        {
+          "turn": 18,
+          "prompt_tok": 12441,
+          "cached_tok": 0,
+          "comp_tok": 75,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_plugins.py\"}"
+          ]
+        },
+        {
+          "turn": 19,
+          "prompt_tok": 15960,
+          "cached_tok": 0,
+          "comp_tok": 97,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune/inline_parser.py\"}"
+          ]
+        },
+        {
+          "turn": 20,
+          "prompt_tok": 19256,
+          "cached_tok": 0,
+          "comp_tok": 369,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"tests\",\"pattern\":\"ruby\"}"
+          ]
+        },
+        {
+          "turn": 21,
+          "prompt_tok": 20212,
+          "cached_tok": 0,
+          "comp_tok": 39,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"tests/fixtures/ruby.txt\"}"
+          ]
+        },
+        {
+          "turn": 22,
+          "prompt_tok": 21449,
+          "cached_tok": 0,
+          "comp_tok": 487,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":160,\"path\":\"src/mistune/core.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 23,
+          "prompt_tok": 23279,
+          "cached_tok": 0,
+          "comp_tok": 1072,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_plugins.py::TestPlugin2_ruby::test_ruby_without_link_001\"}"
+          ]
+        },
+        {
+          "turn": 24,
+          "prompt_tok": 23833,
+          "cached_tok": 0,
+          "comp_tok": 84,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"tests/__init__.py\"}"
+          ]
+        },
+        {
+          "turn": 25,
+          "prompt_tok": 24371,
+          "cached_tok": 0,
+          "comp_tok": 54,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":80,\"path\":\"tests/test_plugins.py\",\"start_line\":1}"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "swedev_15_lepture_9igxqus9",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": true,
+      "score": 1.0,
+      "score_details": {
+        "passed": true,
+        "score": 1.0,
+        "f2p_ok": true,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": ""
+      },
+      "turns": 17,
+      "vllm_calls": 17,
+      "wall_s": 25.08,
+      "total_prompt_tokens": 130406,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 130406,
+      "total_lcp_cached_tokens": 114682,
+      "total_lcp_uncached_tokens": 15724,
+      "total_completion_tokens": 2883,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.8794,
+      "raw_usage_sample": {
+        "prompt_tokens": 3018,
+        "total_tokens": 3062,
+        "completion_tokens": 44,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "compact_calls": 0,
+      "first_compact_usage_pct": null,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 0,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 0,
+      "repeated_tool_calls": 0,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 1803,
+          "cached_tok": 0,
+          "comp_tok": 42,
+          "tools": [
+            "list_files"
+          ],
+          "args": [
+            "{\"subdir\":\".\"}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 3018,
+          "cached_tok": 0,
+          "comp_tok": 44,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune\",\"pattern\":\"def html\"}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 3099,
+          "cached_tok": 0,
+          "comp_tok": 41,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune/__init__.py\"}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 4265,
+          "cached_tok": 0,
+          "comp_tok": 39,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune/markdown.py\"}"
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 5814,
+          "cached_tok": 0,
+          "comp_tok": 210,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune\",\"pattern\":\"\\\\.strip\\\\(\"}"
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 6450,
+          "cached_tok": 0,
+          "comp_tok": 127,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"src/mistune\",\"pattern\":\"def process\"}"
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 6622,
+          "cached_tok": 0,
+          "comp_tok": 55,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":120,\"path\":\"src/mistune/core.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 7925,
+          "cached_tok": 0,
+          "comp_tok": 530,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests/test_misc.py\"}"
+          ]
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 8761,
+          "cached_tok": 0,
+          "comp_tok": 363,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"tests\",\"pattern\":\"test_none\"}"
+          ]
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 8851,
+          "cached_tok": 0,
+          "comp_tok": 131,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":15,\"path\":\"tests/test_misc.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 11,
+          "prompt_tok": 9123,
+          "cached_tok": 0,
+          "comp_tok": 220,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":124,\"path\":\"src/mistune/markdown.py\",\"start_line\":73}"
+          ]
+        },
+        {
+          "turn": 12,
+          "prompt_tok": 9817,
+          "cached_tok": 0,
+          "comp_tok": 342,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        if state is None:\\n            state = self.block.state_cls()\\n\\n        if s is None:\\n            "
+          ]
+        },
+        {
+          "turn": 13,
+          "prompt_tok": 10033,
+          "cached_tok": 0,
+          "comp_tok": 163,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"    def __call__(self, s: Optional[str]) -> Union[str, List[Dict[str, Any]]]:\\n        return self.parse(s)["
+          ]
+        },
+        {
+          "turn": 14,
+          "prompt_tok": 10237,
+          "cached_tok": 0,
+          "comp_tok": 218,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"    def parse(\\n        self, s: Optional[str], state: Optional[BlockState] = None\\n    ) -> Tuple[Union[str"
+          ]
+        },
+        {
+          "turn": 15,
+          "prompt_tok": 10436,
+          "cached_tok": 0,
+          "comp_tok": 158,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"def markdown(\\n    text: Optional[str],\",\"old_str\":\"def markdown(\\n    text: str,\",\"path\":\"src/mistune/__ini"
+          ]
+        },
+        {
+          "turn": 16,
+          "prompt_tok": 10561,
+          "cached_tok": 0,
+          "comp_tok": 32,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests\"}"
+          ]
+        },
+        {
+          "turn": 17,
+          "prompt_tok": 13591,
+          "cached_tok": 0,
+          "comp_tok": 168,
+          "tools": [
+            "submit_done"
+          ],
+          "args": [
+            "{\"summary\":\"Fixed mistune.html(None) raising AttributeError. Root cause: Markdown.parse() did not handle None input, and"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "swedev_16_luozhouyang_zul46nra",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": true,
+      "score": 1.0,
+      "score_details": {
+        "passed": true,
+        "score": 1.0,
+        "f2p_ok": true,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": ""
+      },
+      "turns": 13,
+      "vllm_calls": 13,
+      "wall_s": 26.91,
+      "total_prompt_tokens": 69921,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 69921,
+      "total_lcp_cached_tokens": 60675,
+      "total_lcp_uncached_tokens": 9246,
+      "total_completion_tokens": 2997,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.8678,
+      "raw_usage_sample": {
+        "prompt_tokens": 2399,
+        "total_tokens": 2457,
+        "completion_tokens": 58,
+        "completion_tokens_details": {
+          "reasoning_tokens": 14
+        }
+      },
+      "compact_calls": 0,
+      "first_compact_usage_pct": null,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 0,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 0,
+      "repeated_tool_calls": 3,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 1944,
+          "cached_tok": 0,
+          "comp_tok": 43,
+          "tools": [
+            "list_files"
+          ],
+          "args": [
+            "{\"subdir\":\".\"}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 2399,
+          "cached_tok": 0,
+          "comp_tok": 58,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"strsimpy/jaro_winkler.py\"}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 3787,
+          "cached_tok": 0,
+          "comp_tok": 409,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"strsimpy/jaro_winkler_test.py\"}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 4316,
+          "cached_tok": 0,
+          "comp_tok": 149,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"strsimpy/jaro_winkler_test.py\"}"
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 5284,
+          "cached_tok": 0,
+          "comp_tok": 938,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        if len(s0) > len(s1):\\n            max_str = s0\\n            min_str = s1\\n        else:\\n          "
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 5513,
+          "cached_tok": 0,
+          "comp_tok": 207,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        if len(s0) > len(s1):\\n            max_str = s0\\n            min_str = s1\\n        else:\\n          "
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 5737,
+          "cached_tok": 0,
+          "comp_tok": 258,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        prefix = 0\\n        for mi in range(min(len(s0), len(s1))):\\n            if s0[mi] == s1[mi]:\\n     "
+          ]
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 5983,
+          "cached_tok": 0,
+          "comp_tok": 447,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"strsimpy/jaro_winkler_test.py\"}"
+          ]
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 6217,
+          "cached_tok": 0,
+          "comp_tok": 162,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests\"}"
+          ]
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 6418,
+          "cached_tok": 0,
+          "comp_tok": 34,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"strsimpy\"}"
+          ]
+        },
+        {
+          "turn": 11,
+          "prompt_tok": 7207,
+          "cached_tok": 0,
+          "comp_tok": 62,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"strsimpy/jaro_winkler_test.py\"}"
+          ]
+        },
+        {
+          "turn": 12,
+          "prompt_tok": 7441,
+          "cached_tok": 0,
+          "comp_tok": 61,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"strsimpy/jaro_winkler_test.py\"}"
+          ]
+        },
+        {
+          "turn": 13,
+          "prompt_tok": 7675,
+          "cached_tok": 0,
+          "comp_tok": 169,
+          "tools": [
+            "submit_done"
+          ],
+          "args": [
+            "{\"summary\":\"Fixed JaroWinkler.matches in strsimpy/jaro_winkler.py: max_str/min_str assignment was inverted (longer strin"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "swedev_17_luozhouyang_iphd5rii",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": false,
+      "score": 0.0,
+      "score_details": {
+        "passed": false,
+        "score": 0.0,
+        "f2p_ok": false,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": "hang Hai': 1.0000\nsim between '' and 'Shang Hai': 0.0000\ndis between ' ' and ' ': 0.0000\nsim between ' ' and ' ': 1.0000\n=========================== short test summary info ============================\nFAILED strsimpy/jaccard_test.py::TestJaccard::test_jaccard - AttributeError: ...\n1 failed in 0.03s"
+      },
+      "turns": 25,
+      "vllm_calls": 25,
+      "wall_s": 30.42,
+      "total_prompt_tokens": 203225,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 203225,
+      "total_lcp_cached_tokens": 187664,
+      "total_lcp_uncached_tokens": 15561,
+      "total_completion_tokens": 3221,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.9234,
+      "raw_usage_sample": {
+        "prompt_tokens": 2295,
+        "total_tokens": 2334,
+        "completion_tokens": 39,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "compact_calls": 0,
+      "first_compact_usage_pct": null,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 0,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 0,
+      "repeated_tool_calls": 10,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 1840,
+          "cached_tok": 0,
+          "comp_tok": 43,
+          "tools": [
+            "list_files"
+          ],
+          "args": [
+            "{\"subdir\":\".\"}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 2295,
+          "cached_tok": 0,
+          "comp_tok": 39,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"strsimpy/jaccard.py\"}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 3120,
+          "cached_tok": 0,
+          "comp_tok": 40,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"strsimpy/shingle_based.py\"}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 3755,
+          "cached_tok": 0,
+          "comp_tok": 108,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"pattern\":\"get_profile\"}"
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 4106,
+          "cached_tok": 0,
+          "comp_tok": 241,
+          "tools": [
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"strsimpy/cosine.py\",\"start_line\":30}",
+            "{\"path\":\"strsimpy/overlap_coefficient.py\",\"start_line\":20}",
+            "{\"path\":\"strsimpy/sorensen_dice.py\",\"start_line\":30}",
+            "{\"path\":\"strsimpy/qgram.py\",\"start_line\":30}"
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 5643,
+          "cached_tok": 0,
+          "comp_tok": 194,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"strsimpy/jaccard_test.py\"}"
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 6297,
+          "cached_tok": 0,
+          "comp_tok": 110,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"pattern\":\"\\\\.union\\\\(|\\\\.intersection\\\\(\"}"
+          ]
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 6419,
+          "cached_tok": 0,
+          "comp_tok": 503,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        union = set(profile0) | set(profile1)\\n        intersection = set(profile0) & set(profile1)\\n\\n     "
+          ]
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 6637,
+          "cached_tok": 0,
+          "comp_tok": 185,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        union = set(profile0) | set(profile1)\\n        intersection = set(profile0) & set(profile1)\\n\\n     "
+          ]
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 6839,
+          "cached_tok": 0,
+          "comp_tok": 55,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":62,\"path\":\"strsimpy/jaccard.py\",\"start_line\":55}"
+          ]
+        },
+        {
+          "turn": 11,
+          "prompt_tok": 7008,
+          "cached_tok": 0,
+          "comp_tok": 96,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"strsimpy/jaccard_test.py\"}"
+          ]
+        },
+        {
+          "turn": 12,
+          "prompt_tok": 7693,
+          "cached_tok": 0,
+          "comp_tok": 76,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"strsimpy/jaccard_test.py\"}"
+          ]
+        },
+        {
+          "turn": 13,
+          "prompt_tok": 8378,
+          "cached_tok": 0,
+          "comp_tok": 96,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":62,\"path\":\"strsimpy/jaccard.py\",\"start_line\":56}"
+          ]
+        },
+        {
+          "turn": 14,
+          "prompt_tok": 8544,
+          "cached_tok": 0,
+          "comp_tok": 104,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"strsimpy/jaccard_test.py\"}"
+          ]
+        },
+        {
+          "turn": 15,
+          "prompt_tok": 9229,
+          "cached_tok": 0,
+          "comp_tok": 129,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"strsimpy/jaccard.py\",\"pattern\":\"union\"}"
+          ]
+        },
+        {
+          "turn": 16,
+          "prompt_tok": 9399,
+          "cached_tok": 0,
+          "comp_tok": 83,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"strsimpy/jaccard_test.py\"}"
+          ]
+        },
+        {
+          "turn": 17,
+          "prompt_tok": 10084,
+          "cached_tok": 0,
+          "comp_tok": 192,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        union = set(profile0) | set(profile1)\\n        intersection = set(profile0) & set(profile1)\\n\\n     "
+          ]
+        },
+        {
+          "turn": 18,
+          "prompt_tok": 10286,
+          "cached_tok": 0,
+          "comp_tok": 88,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"strsimpy/jaccard_test.py\"}"
+          ]
+        },
+        {
+          "turn": 19,
+          "prompt_tok": 10971,
+          "cached_tok": 0,
+          "comp_tok": 80,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"strsimpy/jaccard_test.py\"}"
+          ]
+        },
+        {
+          "turn": 20,
+          "prompt_tok": 11656,
+          "cached_tok": 0,
+          "comp_tok": 255,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        union = set(profile0) | set(profile1)\\n        intersection = set(profile0) & set(profile1)\\n\\n     "
+          ]
+        },
+        {
+          "turn": 21,
+          "prompt_tok": 11880,
+          "cached_tok": 0,
+          "comp_tok": 41,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"strsimpy/jaccard_test.py\"}"
+          ]
+        },
+        {
+          "turn": 22,
+          "prompt_tok": 12565,
+          "cached_tok": 0,
+          "comp_tok": 170,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        union = set(profile0) | set(profile1)\",\"old_str\":\"        union = len(profile0.union(profile1))\",\"pa"
+          ]
+        },
+        {
+          "turn": 23,
+          "prompt_tok": 12693,
+          "cached_tok": 0,
+          "comp_tok": 119,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        intersection = set(profile0) & set(profile1)\\n\\n        return float(len(intersection)) / len(union)"
+          ]
+        },
+        {
+          "turn": 24,
+          "prompt_tok": 12861,
+          "cached_tok": 0,
+          "comp_tok": 55,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":62,\"path\":\"strsimpy/jaccard.py\",\"start_line\":56}"
+          ]
+        },
+        {
+          "turn": 25,
+          "prompt_tok": 13027,
+          "cached_tok": 0,
+          "comp_tok": 119,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        intersection = set(profile0) & set(profile1)\\n\\n        return float(len(intersection)) / len(union)"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "swedev_18_luozhouyang_r6sanfog",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": true,
+      "score": 1.0,
+      "score_details": {
+        "passed": true,
+        "score": 1.0,
+        "f2p_ok": true,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": ""
+      },
+      "turns": 11,
+      "vllm_calls": 11,
+      "wall_s": 18.49,
+      "total_prompt_tokens": 50087,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 50087,
+      "total_lcp_cached_tokens": 41875,
+      "total_lcp_uncached_tokens": 8212,
+      "total_completion_tokens": 2103,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.836,
+      "raw_usage_sample": {
+        "prompt_tokens": 2516,
+        "total_tokens": 2582,
+        "completion_tokens": 66,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8
+        }
+      },
+      "compact_calls": 0,
+      "first_compact_usage_pct": null,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 0,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 0,
+      "repeated_tool_calls": 1,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 1788,
+          "cached_tok": 0,
+          "comp_tok": 84,
+          "tools": [
+            "list_files",
+            "grep_repo"
+          ],
+          "args": [
+            "{\"subdir\":\".\"}",
+            "{\"path\":\"strsimpy\",\"pattern\":\"tl\"}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 2516,
+          "cached_tok": 0,
+          "comp_tok": 66,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":100,\"path\":\"strsimpy/ngram.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 3674,
+          "cached_tok": 0,
+          "comp_tok": 493,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"strsimpy/ngram_test.py\"}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 4410,
+          "cached_tok": 0,
+          "comp_tok": 824,
+          "tools": [
+            "edit_file",
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        sl = len(s0)\\n        tl = len(s1)\\n\\n        if sl == 0 or tl == 0:\",\"old_str\":\"        sl = len(s0",
+            "{\"new_str\":\"            cost = 0\\n            for i in range(min(sl, tl)):\\n                if s0[i] == s1[i]:\\n        "
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 4724,
+          "cached_tok": 0,
+          "comp_tok": 87,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"strsimpy/ngram.py\",\"pattern\":\"sl = len\"}"
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 4821,
+          "cached_tok": 0,
+          "comp_tok": 154,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        sl = len(s0)\\n        tl = len(s1)\\n\\n        if sl == 0 or tl == 0:\",\"old_str\":\"        sl = len(s0"
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 4982,
+          "cached_tok": 0,
+          "comp_tok": 147,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"            cost = 0\\n            for i in range(min(sl, tl)):\\n                if s0[i] == s1[i]:\\n        "
+          ]
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 5170,
+          "cached_tok": 0,
+          "comp_tok": 41,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"strsimpy/ngram_test.py\"}"
+          ]
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 5399,
+          "cached_tok": 0,
+          "comp_tok": 32,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\".\"}"
+          ]
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 6187,
+          "cached_tok": 0,
+          "comp_tok": 55,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"strsimpy/ngram_test.py\"}"
+          ]
+        },
+        {
+          "turn": 11,
+          "prompt_tok": 6416,
+          "cached_tok": 0,
+          "comp_tok": 120,
+          "tools": [
+            "submit_done"
+          ],
+          "args": [
+            "{\"summary\":\"Fixed NameError in strsimpy/ngram.py: added missing `tl = len(s1)` definition and initialized `cost = 0` bef"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "swedev_19_luozhouyang_w2a8939s",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": true,
+      "score": 1.0,
+      "score_details": {
+        "passed": true,
+        "score": 1.0,
+        "f2p_ok": true,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": ""
+      },
+      "turns": 12,
+      "vllm_calls": 12,
+      "wall_s": 31.62,
+      "total_prompt_tokens": 61508,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 61508,
+      "total_lcp_cached_tokens": 52094,
+      "total_lcp_uncached_tokens": 9414,
+      "total_completion_tokens": 3584,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.8469,
+      "raw_usage_sample": {
+        "prompt_tokens": 2332,
+        "total_tokens": 2405,
+        "completion_tokens": 73,
+        "completion_tokens_details": {
+          "reasoning_tokens": 13
+        }
+      },
+      "compact_calls": 0,
+      "first_compact_usage_pct": null,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 0,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 0,
+      "repeated_tool_calls": 1,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 1877,
+          "cached_tok": 0,
+          "comp_tok": 43,
+          "tools": [
+            "list_files"
+          ],
+          "args": [
+            "{\"subdir\":\".\"}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 2332,
+          "cached_tok": 0,
+          "comp_tok": 73,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":200,\"path\":\"strsimpy/weighted_levenshtein.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 3465,
+          "cached_tok": 0,
+          "comp_tok": 131,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":200,\"path\":\"strsimpy/weighted_levenshtein_test.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 4229,
+          "cached_tok": 0,
+          "comp_tok": 996,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":120,\"path\":\"strsimpy/levenshtein.py\",\"start_line\":40}"
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 4504,
+          "cached_tok": 0,
+          "comp_tok": 78,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":40,\"path\":\"strsimpy/levenshtein.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 5144,
+          "cached_tok": 0,
+          "comp_tok": 1027,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        for i in range(len(s0)):\\n            s0i = s0[i]\\n            deletion_cost = self.deletion_cost_fn"
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 5671,
+          "cached_tok": 0,
+          "comp_tok": 536,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        for i in range(len(s0)):\\n            s0i = s0[i]\\n            deletion_cost = self.deletion_cost_fn"
+          ]
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 6187,
+          "cached_tok": 0,
+          "comp_tok": 343,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"strsimpy/weighted_levenshtein_test.py\"}"
+          ]
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 6421,
+          "cached_tok": 0,
+          "comp_tok": 32,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests\"}"
+          ]
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 6622,
+          "cached_tok": 0,
+          "comp_tok": 34,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"strsimpy\"}"
+          ]
+        },
+        {
+          "turn": 11,
+          "prompt_tok": 7411,
+          "cached_tok": 0,
+          "comp_tok": 64,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"strsimpy/weighted_levenshtein_test.py\"}"
+          ]
+        },
+        {
+          "turn": 12,
+          "prompt_tok": 7645,
+          "cached_tok": 0,
+          "comp_tok": 227,
+          "tools": [
+            "submit_done"
+          ],
+          "args": [
+            "{\"summary\":\"Fixed WeightedLevenshtein.distance in strsimpy/weighted_levenshtein.py: the inner loop referenced undefined "
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "swedev_20_luozhouyang_7v4jlejg",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": true,
+      "score": 1.0,
+      "score_details": {
+        "passed": true,
+        "score": 1.0,
+        "f2p_ok": true,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": ""
+      },
+      "turns": 13,
+      "vllm_calls": 13,
+      "wall_s": 23.9,
+      "total_prompt_tokens": 71816,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 71816,
+      "total_lcp_cached_tokens": 61966,
+      "total_lcp_uncached_tokens": 9850,
+      "total_completion_tokens": 2645,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.8628,
+      "raw_usage_sample": {
+        "prompt_tokens": 3116,
+        "total_tokens": 3191,
+        "completion_tokens": 75,
+        "completion_tokens_details": {
+          "reasoning_tokens": 16
+        }
+      },
+      "compact_calls": 0,
+      "first_compact_usage_pct": null,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 0,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 0,
+      "repeated_tool_calls": 0,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 1806,
+          "cached_tok": 0,
+          "comp_tok": 99,
+          "tools": [
+            "list_files",
+            "read_file"
+          ],
+          "args": [
+            "{\"subdir\":\".\"}",
+            "{\"end_line\":100,\"path\":\"strsimpy/sorensen_dice.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 3116,
+          "cached_tok": 0,
+          "comp_tok": 75,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":80,\"path\":\"strsimpy/shingle_based.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 3767,
+          "cached_tok": 0,
+          "comp_tok": 225,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":80,\"path\":\"strsimpy/sorensen_dice_test.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 4772,
+          "cached_tok": 0,
+          "comp_tok": 121,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":80,\"path\":\"strsimpy/jaccard.py\",\"start_line\":20}"
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 5273,
+          "cached_tok": 0,
+          "comp_tok": 321,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"strsimpy\",\"pattern\":\"intersection\"}"
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 5401,
+          "cached_tok": 0,
+          "comp_tok": 294,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":70,\"path\":\"strsimpy/overlap_coefficient.py\",\"start_line\":20}"
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 5629,
+          "cached_tok": 0,
+          "comp_tok": 468,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"strsimpy\",\"pattern\":\"get_profile\"}"
+          ]
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 5966,
+          "cached_tok": 0,
+          "comp_tok": 327,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":70,\"path\":\"strsimpy/cosine.py\",\"start_line\":20}"
+          ]
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 6664,
+          "cached_tok": 0,
+          "comp_tok": 493,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        intersection_size = len(set(profile0) & set(profile1))\\n        return 2.0 * intersection_size / uni"
+          ]
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 6883,
+          "cached_tok": 0,
+          "comp_tok": 43,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"strsimpy/sorensen_dice_test.py\"}"
+          ]
+        },
+        {
+          "turn": 11,
+          "prompt_tok": 7116,
+          "cached_tok": 0,
+          "comp_tok": 32,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests\"}"
+          ]
+        },
+        {
+          "turn": 12,
+          "prompt_tok": 7317,
+          "cached_tok": 0,
+          "comp_tok": 34,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"strsimpy\"}"
+          ]
+        },
+        {
+          "turn": 13,
+          "prompt_tok": 8106,
+          "cached_tok": 0,
+          "comp_tok": 113,
+          "tools": [
+            "submit_done"
+          ],
+          "args": [
+            "{\"summary\":\"Fixed SorensenDice.similarity in strsimpy/sorensen_dice.py: profiles are dicts (shingle->count), so profile0"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "swedev_21_vi3k6i5_q8waaq83",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": true,
+      "score": 1.0,
+      "score_details": {
+        "passed": true,
+        "score": 1.0,
+        "f2p_ok": true,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": ""
+      },
+      "turns": 25,
+      "vllm_calls": 25,
+      "wall_s": 211.52,
+      "total_prompt_tokens": 307848,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 307848,
+      "total_lcp_cached_tokens": 289134,
+      "total_lcp_uncached_tokens": 18714,
+      "total_completion_tokens": 34085,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.9392,
+      "raw_usage_sample": {
+        "prompt_tokens": 2355,
+        "total_tokens": 2404,
+        "completion_tokens": 49,
+        "completion_tokens_details": {
+          "reasoning_tokens": 9
+        }
+      },
+      "compact_calls": 0,
+      "first_compact_usage_pct": null,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 0,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 0,
+      "repeated_tool_calls": 2,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 1988,
+          "cached_tok": 0,
+          "comp_tok": 42,
+          "tools": [
+            "list_files"
+          ],
+          "args": [
+            "{\"subdir\":\".\"}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 2355,
+          "cached_tok": 0,
+          "comp_tok": 49,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"flashtext/keyword.py\"}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 4736,
+          "cached_tok": 0,
+          "comp_tok": 76,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"flashtext\",\"pattern\":\"max_cost|fuzzy|def extract_keywords|def _extract\"}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 5575,
+          "cached_tok": 0,
+          "comp_tok": 53,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":830,\"path\":\"flashtext/keyword.py\",\"start_line\":440}"
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 7780,
+          "cached_tok": 0,
+          "comp_tok": 53,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":830,\"path\":\"flashtext/keyword.py\",\"start_line\":750}"
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 8662,
+          "cached_tok": 0,
+          "comp_tok": 1866,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"test/test_extract_fuzzy.py\"}"
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 10991,
+          "cached_tok": 0,
+          "comp_tok": 1424,
+          "tools": [
+            "run_pytest",
+            "grep_repo"
+          ],
+          "args": [
+            "{\"target\":\"test/test_extract_fuzzy.py::TestExtractFuzzy::test_correct_keyword_on_deletion\"}",
+            "{\"path\":\"test\",\"pattern\":\"levensthein|_levenshtein\"}"
+          ]
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 11720,
+          "cached_tok": 0,
+          "comp_tok": 56,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":110,\"path\":\"test/test_extract_fuzzy.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 13428,
+          "cached_tok": 0,
+          "comp_tok": 1288,
+          "tools": [
+            "run_pytest",
+            "grep_repo"
+          ],
+          "args": [
+            "{\"target\":\"test/test_extract_fuzzy.py::TestExtractFuzzy::test_correct_keyword_on_addition\"}",
+            "{\"path\":\"flashtext\",\"pattern\":\"def get_next_word\"}"
+          ]
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 13980,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 11,
+          "prompt_tok": 14011,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 12,
+          "prompt_tok": 14042,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 13,
+          "prompt_tok": 14073,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 14,
+          "prompt_tok": 14104,
+          "cached_tok": 0,
+          "comp_tok": 614,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":805,\"path\":\"flashtext/keyword.py\",\"start_line\":756}"
+          ]
+        },
+        {
+          "turn": 15,
+          "prompt_tok": 14935,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 16,
+          "prompt_tok": 14966,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 17,
+          "prompt_tok": 14997,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 18,
+          "prompt_tok": 15028,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 19,
+          "prompt_tok": 15059,
+          "cached_tok": 0,
+          "comp_tok": 1316,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"test/test_extract_fuzzy.py::TestExtractFuzzy::test_correct_keyword_on_deletion\"}"
+          ]
+        },
+        {
+          "turn": 20,
+          "prompt_tok": 15489,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 21,
+          "prompt_tok": 15520,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 22,
+          "prompt_tok": 15551,
+          "cached_tok": 0,
+          "comp_tok": 791,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        n_columns = len(word) + 1\\n        new_rows = [rows[0] + 1]\\n        cost = 0\\n\\n        for i in ra"
+          ]
+        },
+        {
+          "turn": 23,
+          "prompt_tok": 15902,
+          "cached_tok": 0,
+          "comp_tok": 336,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        n_columns = len(word) + 1\\n        new_rows = [rows[0] + 1]\\n        cost = 0\\n\\n        for i in ra"
+          ]
+        },
+        {
+          "turn": 24,
+          "prompt_tok": 16238,
+          "cached_tok": 0,
+          "comp_tok": 474,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"test/test_extract_fuzzy.py\"}"
+          ]
+        },
+        {
+          "turn": 25,
+          "prompt_tok": 16718,
+          "cached_tok": 0,
+          "comp_tok": 47,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"test\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "swedev_22_vi3k6i5_k1bwoi13",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": false,
+      "score": 0.0,
+      "score_details": {
+        "passed": false,
+        "score": 0.0,
+        "f2p_ok": false,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": "match_then_no_match\nFAILED test/test_kp_exceptions.py::TestKPExceptions::test_iterator_NotImplementedError\nFAILED test/test_kp_extract_span.py::TestKPExtractorSpan::test_extract_keywords\nFAILED test/test_kp_extract_span.py::TestKPExtractorSpan::test_extract_keywords_case_sensitive\n12 failed in 0.11s"
+      },
+      "turns": 25,
+      "vllm_calls": 25,
+      "wall_s": 178.25,
+      "total_prompt_tokens": 372449,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 372449,
+      "total_lcp_cached_tokens": 347672,
+      "total_lcp_uncached_tokens": 24777,
+      "total_completion_tokens": 28078,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.9335,
+      "raw_usage_sample": {
+        "prompt_tokens": 2352,
+        "total_tokens": 2403,
+        "completion_tokens": 51,
+        "completion_tokens_details": {
+          "reasoning_tokens": 11
+        }
+      },
+      "compact_calls": 0,
+      "first_compact_usage_pct": null,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 0,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 0,
+      "repeated_tool_calls": 2,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 1985,
+          "cached_tok": 0,
+          "comp_tok": 42,
+          "tools": [
+            "list_files"
+          ],
+          "args": [
+            "{\"subdir\":\".\"}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 2352,
+          "cached_tok": 0,
+          "comp_tok": 51,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"flashtext/keyword.py\"}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 4733,
+          "cached_tok": 0,
+          "comp_tok": 64,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"flashtext\",\"pattern\":\"max_cost\"}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 5373,
+          "cached_tok": 0,
+          "comp_tok": 53,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":850,\"path\":\"flashtext/keyword.py\",\"start_line\":420}"
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 7573,
+          "cached_tok": 0,
+          "comp_tok": 53,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":850,\"path\":\"flashtext/keyword.py\",\"start_line\":560}"
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 9733,
+          "cached_tok": 0,
+          "comp_tok": 53,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":850,\"path\":\"flashtext/keyword.py\",\"start_line\":700}"
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 10687,
+          "cached_tok": 0,
+          "comp_tok": 53,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":900,\"path\":\"flashtext/keyword.py\",\"start_line\":763}"
+          ]
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 10798,
+          "cached_tok": 0,
+          "comp_tok": 60,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"test/test_extract_fuzzy.py\"}"
+          ]
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 13088,
+          "cached_tok": 0,
+          "comp_tok": 75,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\".\",\"pattern\":\"_levenshtein_rec\"}"
+          ]
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 13197,
+          "cached_tok": 0,
+          "comp_tok": 311,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"test/test_replace_fuzzy.py\"}"
+          ]
+        },
+        {
+          "turn": 11,
+          "prompt_tok": 14880,
+          "cached_tok": 0,
+          "comp_tok": 76,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"test/test_extract_fuzzy.py\"}"
+          ]
+        },
+        {
+          "turn": 12,
+          "prompt_tok": 17438,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 13,
+          "prompt_tok": 17469,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 14,
+          "prompt_tok": 17500,
+          "cached_tok": 0,
+          "comp_tok": 285,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\".\",\"pattern\":\"levenshtein\"}"
+          ]
+        },
+        {
+          "turn": 15,
+          "prompt_tok": 17656,
+          "cached_tok": 0,
+          "comp_tok": 492,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"test/test_replace_fuzzy.py\"}"
+          ]
+        },
+        {
+          "turn": 16,
+          "prompt_tok": 19339,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 17,
+          "prompt_tok": 19370,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 18,
+          "prompt_tok": 19401,
+          "cached_tok": 0,
+          "comp_tok": 1036,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"test/test_replace_fuzzy.py\"}"
+          ]
+        },
+        {
+          "turn": 19,
+          "prompt_tok": 21084,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 20,
+          "prompt_tok": 21115,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 21,
+          "prompt_tok": 21146,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 22,
+          "prompt_tok": 21177,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 23,
+          "prompt_tok": 21208,
+          "cached_tok": 0,
+          "comp_tok": 2405,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"setup.py\"}"
+          ]
+        },
+        {
+          "turn": 24,
+          "prompt_tok": 21860,
+          "cached_tok": 0,
+          "comp_tok": 1119,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"test/test_extract_fuzzy.py::TestExtractFuzzy::test_correct_keyword_on_addition\"}"
+          ]
+        },
+        {
+          "turn": 25,
+          "prompt_tok": 22287,
+          "cached_tok": 0,
+          "comp_tok": 1370,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"test/test_replace_fuzzy.py::TestReplaceFuzzy::test_special_symbol\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "swedev_23_vi3k6i5_l9j5iwb8",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": true,
+      "score": 1.0,
+      "score_details": {
+        "passed": true,
+        "score": 1.0,
+        "f2p_ok": true,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": ""
+      },
+      "turns": 13,
+      "vllm_calls": 13,
+      "wall_s": 50.45,
+      "total_prompt_tokens": 112823,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 112823,
+      "total_lcp_cached_tokens": 97021,
+      "total_lcp_uncached_tokens": 15802,
+      "total_completion_tokens": 7040,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.8599,
+      "raw_usage_sample": {
+        "prompt_tokens": 2332,
+        "total_tokens": 2396,
+        "completion_tokens": 64,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8
+        }
+      },
+      "compact_calls": 0,
+      "first_compact_usage_pct": null,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 0,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 0,
+      "repeated_tool_calls": 0,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 1965,
+          "cached_tok": 0,
+          "comp_tok": 42,
+          "tools": [
+            "list_files"
+          ],
+          "args": [
+            "{\"subdir\":\".\"}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 2332,
+          "cached_tok": 0,
+          "comp_tok": 64,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":200,\"path\":\"flashtext/keyword.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 4729,
+          "cached_tok": 0,
+          "comp_tok": 80,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"flashtext\",\"pattern\":\"levensthein|levenshtein|max_cost|fuzzy\"}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 5566,
+          "cached_tok": 0,
+          "comp_tok": 53,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":830,\"path\":\"flashtext/keyword.py\",\"start_line\":740}"
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 6597,
+          "cached_tok": 0,
+          "comp_tok": 756,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":740,\"path\":\"flashtext/keyword.py\",\"start_line\":450}"
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 8773,
+          "cached_tok": 0,
+          "comp_tok": 890,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":740,\"path\":\"flashtext/keyword.py\",\"start_line\":600}"
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 10877,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 10908,
+          "cached_tok": 0,
+          "comp_tok": 1181,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        for col in range(1, n_columns):\\n            insert_cost = new_rows[col - 1] + 1\\n            delete"
+          ]
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 11209,
+          "cached_tok": 0,
+          "comp_tok": 255,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        for col in range(1, n_columns):\\n            insert_cost = new_rows[col - 1] + 1\\n            delete"
+          ]
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 11471,
+          "cached_tok": 0,
+          "comp_tok": 864,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests\"}"
+          ]
+        },
+        {
+          "turn": 11,
+          "prompt_tok": 11672,
+          "cached_tok": 0,
+          "comp_tok": 32,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"test\"}"
+          ]
+        },
+        {
+          "turn": 12,
+          "prompt_tok": 13112,
+          "cached_tok": 0,
+          "comp_tok": 79,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"test/test_extract_fuzzy.py\"}"
+          ]
+        },
+        {
+          "turn": 13,
+          "prompt_tok": 13612,
+          "cached_tok": 0,
+          "comp_tok": 184,
+          "tools": [
+            "submit_done"
+          ],
+          "args": [
+            "{\"summary\":\"Fixed the fuzzy matching bug in flashtext/keyword.py. The `_levenshtein_rec` method had a broken dynamic-pro"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "swedev_24_vi3k6i5_hnufz29k",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": false,
+      "score": 0.0,
+      "score_details": {
+        "passed": false,
+        "score": 0.0,
+        "f2p_ok": false,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": "t_multiple_keywords\nFAILED test/test_replace_fuzzy.py::TestReplaceFuzzy::test_replace_addition - ...\nFAILED test/test_replace_fuzzy.py::TestReplaceFuzzy::test_replace_cost_spread_over_multiple_words\nFAILED test/test_replace_fuzzy.py::TestReplaceFuzzy::test_replace_multiple_keywords\n7 failed in 0.05s"
+      },
+      "turns": 25,
+      "vllm_calls": 25,
+      "wall_s": 193.19,
+      "total_prompt_tokens": 398415,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 398415,
+      "total_lcp_cached_tokens": 374440,
+      "total_lcp_uncached_tokens": 23975,
+      "total_completion_tokens": 32164,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.9398,
+      "raw_usage_sample": {
+        "prompt_tokens": 2247,
+        "total_tokens": 2303,
+        "completion_tokens": 56,
+        "completion_tokens_details": {
+          "reasoning_tokens": 16
+        }
+      },
+      "compact_calls": 0,
+      "first_compact_usage_pct": null,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 0,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 0,
+      "repeated_tool_calls": 0,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 1880,
+          "cached_tok": 0,
+          "comp_tok": 42,
+          "tools": [
+            "list_files"
+          ],
+          "args": [
+            "{\"subdir\":\".\"}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 2247,
+          "cached_tok": 0,
+          "comp_tok": 56,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"flashtext/keyword.py\"}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 4628,
+          "cached_tok": 0,
+          "comp_tok": 78,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"flashtext\",\"pattern\":\"def replace_keywords|def _replace|max_cost|fuzzy\"}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 5484,
+          "cached_tok": 0,
+          "comp_tok": 53,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":850,\"path\":\"flashtext/keyword.py\",\"start_line\":584}"
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 7642,
+          "cached_tok": 0,
+          "comp_tok": 53,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":840,\"path\":\"flashtext/keyword.py\",\"start_line\":750}"
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 8934,
+          "cached_tok": 0,
+          "comp_tok": 96,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"test/test_replace_fuzzy.py\"}"
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 9878,
+          "cached_tok": 0,
+          "comp_tok": 56,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"test/test_replace_fuzzy.py\"}"
+          ]
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 11172,
+          "cached_tok": 0,
+          "comp_tok": 106,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"test\"}"
+          ]
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 14023,
+          "cached_tok": 0,
+          "comp_tok": 109,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":584,\"path\":\"flashtext/keyword.py\",\"start_line\":450}"
+          ]
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 16084,
+          "cached_tok": 0,
+          "comp_tok": 281,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"test/test_extract_fuzzy.py\"}"
+          ]
+        },
+        {
+          "turn": 11,
+          "prompt_tok": 17545,
+          "cached_tok": 0,
+          "comp_tok": 40,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"test/test_extract_fuzzy.py\"}"
+          ]
+        },
+        {
+          "turn": 12,
+          "prompt_tok": 20103,
+          "cached_tok": 0,
+          "comp_tok": 608,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"flashtext\",\"pattern\":\"get_next_word\"}"
+          ]
+        },
+        {
+          "turn": 13,
+          "prompt_tok": 20340,
+          "cached_tok": 0,
+          "comp_tok": 53,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":755,\"path\":\"flashtext/keyword.py\",\"start_line\":730}"
+          ]
+        },
+        {
+          "turn": 14,
+          "prompt_tok": 20701,
+          "cached_tok": 0,
+          "comp_tok": 2373,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\".\",\"pattern\":\"levensthein|_levenshtein_rec\"}"
+          ]
+        },
+        {
+          "turn": 15,
+          "prompt_tok": 21459,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 16,
+          "prompt_tok": 21490,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 17,
+          "prompt_tok": 21521,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 18,
+          "prompt_tok": 21552,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 19,
+          "prompt_tok": 21583,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 20,
+          "prompt_tok": 21614,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 21,
+          "prompt_tok": 21645,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 22,
+          "prompt_tok": 21676,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 23,
+          "prompt_tok": 21707,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 24,
+          "prompt_tok": 21738,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        },
+        {
+          "turn": 25,
+          "prompt_tok": 21769,
+          "cached_tok": 0,
+          "comp_tok": 2560,
+          "tools": [],
+          "args": []
+        }
+      ]
+    },
+    {
+      "task_id": "swedev_25_vi3k6i5_80qsliba",
+      "domain": "code",
+      "arm": "proactive_self_acting",
+      "budget_tokens": 32768,
+      "seed": 42,
+      "passed": true,
+      "score": 1.0,
+      "score_details": {
+        "passed": true,
+        "score": 1.0,
+        "f2p_ok": true,
+        "p2p_ok": true,
+        "tests_intact": true,
+        "f2p_tail": ""
+      },
+      "turns": 15,
+      "vllm_calls": 15,
+      "wall_s": 20.76,
+      "total_prompt_tokens": 161929,
+      "total_cached_tokens": 0,
+      "total_uncached_prefill_tokens": 161929,
+      "total_lcp_cached_tokens": 142150,
+      "total_lcp_uncached_tokens": 19779,
+      "total_completion_tokens": 2303,
+      "kv_cache_hit_rate": 0.0,
+      "lcp_cache_hit_rate": 0.8779,
+      "raw_usage_sample": {
+        "prompt_tokens": 2449,
+        "total_tokens": 2497,
+        "completion_tokens": 48,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8
+        }
+      },
+      "compact_calls": 0,
+      "first_compact_usage_pct": null,
+      "reopen_calls": 0,
+      "fork_calls": 0,
+      "ledger_calls": 0,
+      "overflow_count": 0,
+      "overflow_fail": false,
+      "tool_parse_errors": 0,
+      "repeated_tool_calls": 1,
+      "event_log": [
+        {
+          "turn": 1,
+          "prompt_tok": 2082,
+          "cached_tok": 0,
+          "comp_tok": 42,
+          "tools": [
+            "list_files"
+          ],
+          "args": [
+            "{\"subdir\":\".\"}"
+          ]
+        },
+        {
+          "turn": 2,
+          "prompt_tok": 2449,
+          "cached_tok": 0,
+          "comp_tok": 48,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"path\":\"flashtext/keyword.py\"}"
+          ]
+        },
+        {
+          "turn": 3,
+          "prompt_tok": 4830,
+          "cached_tok": 0,
+          "comp_tok": 68,
+          "tools": [
+            "grep_repo"
+          ],
+          "args": [
+            "{\"path\":\"flashtext\",\"pattern\":\"max_cost|fuzzy|edit\"}"
+          ]
+        },
+        {
+          "turn": 4,
+          "prompt_tok": 5614,
+          "cached_tok": 0,
+          "comp_tok": 53,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":850,\"path\":\"flashtext/keyword.py\",\"start_line\":440}"
+          ]
+        },
+        {
+          "turn": 5,
+          "prompt_tok": 7819,
+          "cached_tok": 0,
+          "comp_tok": 53,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":850,\"path\":\"flashtext/keyword.py\",\"start_line\":584}"
+          ]
+        },
+        {
+          "turn": 6,
+          "prompt_tok": 9977,
+          "cached_tok": 0,
+          "comp_tok": 53,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":850,\"path\":\"flashtext/keyword.py\",\"start_line\":729}"
+          ]
+        },
+        {
+          "turn": 7,
+          "prompt_tok": 11142,
+          "cached_tok": 0,
+          "comp_tok": 53,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":830,\"path\":\"flashtext/keyword.py\",\"start_line\":800}"
+          ]
+        },
+        {
+          "turn": 8,
+          "prompt_tok": 11327,
+          "cached_tok": 0,
+          "comp_tok": 96,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":900,\"path\":\"flashtext/keyword.py\",\"start_line\":806}"
+          ]
+        },
+        {
+          "turn": 9,
+          "prompt_tok": 11413,
+          "cached_tok": 0,
+          "comp_tok": 59,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"test/test_extract_fuzzy.py\"}"
+          ]
+        },
+        {
+          "turn": 10,
+          "prompt_tok": 13716,
+          "cached_tok": 0,
+          "comp_tok": 959,
+          "tools": [
+            "read_file"
+          ],
+          "args": [
+            "{\"end_line\":110,\"path\":\"test/test_extract_fuzzy.py\",\"start_line\":1}"
+          ]
+        },
+        {
+          "turn": 11,
+          "prompt_tok": 15471,
+          "cached_tok": 0,
+          "comp_tok": 559,
+          "tools": [
+            "edit_file"
+          ],
+          "args": [
+            "{\"new_str\":\"        elif isinstance(node, dict) and min(new_rows) <= max_cost:\\n            for char, sub_node in node.i"
+          ]
+        },
+        {
+          "turn": 12,
+          "prompt_tok": 15701,
+          "cached_tok": 0,
+          "comp_tok": 40,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"test/test_extract_fuzzy.py\"}"
+          ]
+        },
+        {
+          "turn": 13,
+          "prompt_tok": 16182,
+          "cached_tok": 0,
+          "comp_tok": 32,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"tests\"}"
+          ]
+        },
+        {
+          "turn": 14,
+          "prompt_tok": 16383,
+          "cached_tok": 0,
+          "comp_tok": 32,
+          "tools": [
+            "run_pytest"
+          ],
+          "args": [
+            "{\"target\":\"test\"}"
+          ]
+        },
+        {
+          "turn": 15,
+          "prompt_tok": 17823,
+          "cached_tok": 0,
+          "comp_tok": 156,
+          "tools": [
+            "submit_done"
+          ],
+          "args": [
+            "{\"summary\":\"Fixed fuzzy matching in flashtext/keyword.py: `_levenshtein_rec`'s `elif` branch (when the node is a dict an"
+          ]
+        }
+      ]
+    }
+  ]
+}

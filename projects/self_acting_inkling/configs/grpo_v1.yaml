@@ -1,0 +1,47 @@
+model_name_or_path: ./checkpoints/inkling2_sft_v3_nvfp4
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+dataset:
+- ./data/offline_grpo_v1.jsonl
+tools_field: tools
+reasoning_effort_field: reasoning_effort
+test_size: 0.05
+
+advantage_method: z_norm
+loss_type: dapo
+kl_beta: 0.02
+best_completion_emphasis: 1.35
+min_log_prob: -3.0
+initial_min_log_prob: -0.5
+drop_degenerate_groups: true
+use_chunked_grpo_logprobs: true
+
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+learning_rate: 3.0e-5
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 5
+num_train_epochs: 2.0
+
+max_prompt_length: 6144
+max_completion_length: 2048
+
+output_dir: ./checkpoints/inkling2_grpo_v1_lora
+save_strategy: epoch
+save_total_limit: 1
+eval_strategy: epoch
+logging_steps: 1
+logging_first_step: true
+report_to: none

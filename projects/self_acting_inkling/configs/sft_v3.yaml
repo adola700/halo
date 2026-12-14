@@ -1,0 +1,42 @@
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+dataset:
+- ./data/sft_calibrated_v3.jsonl
+conversation_field: messages
+tools_field: tools
+reasoning_effort_field: reasoning_effort
+assistant_message_template: "<|message_model|>"
+train_on_completions_only: true
+train_on_last_assistant_only: true
+test_size: 0.05
+dataset_num_proc: 8
+
+packing: true
+max_length: 8192
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+learning_rate: 7.5e-5
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 6
+num_train_epochs: 1.0
+
+output_dir: ./checkpoints/inkling2_sft_v3_lora
+save_strategy: epoch
+save_total_limit: 1
+eval_strategy: epoch
+logging_steps: 1
+report_to: none
