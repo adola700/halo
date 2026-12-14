@@ -68,7 +68,7 @@ optimization:
   dataset: ""
   subset: ""
   dataset_reason: ""
-  post: "https://x.com/Akhila_988/status/2132383477219934281"
+  post: ""
 
 # ------------------------------------------------------------------------------------------------------------
 # 5. Post-training tracks                                                                         (ft-* only)
