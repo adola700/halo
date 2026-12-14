@@ -68,7 +68,7 @@ finetune:
     - "modal: thinkingmachines/Inkling-2-Mini"
   eval_command: "bash projects/self_acting_inkling/eval_model.sh akhilaaa3/inkling2-mini-proactive proactive_self_acting"
   eval_data: "https://huggingface.co/datasets/akhilaaa3/self-acting-context-inkling-data"
-  post: ""
+  post: "https://x.com/Akhila_988/status/2132384000316719183"
 
 partner:
   used: "Modal (B200 GPUs for all Halo SFT v1-v3, Offline DAPO GRPO v1, native NVFP4 streaming merges, and 4-arm Disjoint Dev evaluations) and OpenRouter (moonshotai/kimi-k3.1-pro hindsight trajectory surgery annotating 154 passing Code+Math trajectories with proactive context tool insertions)."
