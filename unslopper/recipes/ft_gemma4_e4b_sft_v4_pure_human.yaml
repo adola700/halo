@@ -1,0 +1,58 @@
+# Controllable Unslopper v4 — 100% Pure-Human Reverse-Dilution & Expansion Full-BF16 SFT (`sft_e4b_v4_pure_human`)
+# Every single target label is an untouched, spotless, typo-free, pre-2022 plain-English human passage
+# from 100% commercial-OK open licenses (CC BY-SA 4.0/3.0, CC BY 4.0/2.5, CC0, Apache-2.0/MIT).
+# Zero AI-written target labels; 5 big ungated forward slopifiers (Qwen3-32B, Qwen3-30B-A3B, Mistral-24B,
+# Phi-4, Gemma-4-31B); 2 completely held-out OOD eval slopifiers (DeepSeek-R1-Distill-Llama-8B, gpt-oss-20b).
+# Launch (1x H200 inside Halo hopper-1.3.0 container with repo overlay):
+#   halo launch sft unslopper/recipes/ft_gemma4_e4b_sft_v4_pure_human.yaml --report_to=none
+
+# --- Model ---
+model_name_or_path: google/gemma-4-E4B-it
+
+# --- Dataset (100% pure-human DatasetDict on halo-gemma4-vol) ---
+dataset: /mnt/halo/data_v4/sft_v4_pure_human_hf_ds
+conversation_field: messages
+train_on_completions_only: true
+model_supports_system_role: true
+
+# --- Attention & sequence length ---
+attn_implementation: sdpa
+packing: false
+max_length: 3072
+
+# --- Training (Full BF16, eff_batch_size = 4 * 8 = 32 -> ~160-190 steps/epoch, ~320-380 steps for 2 epochs) ---
+use_peft: false
+gradient_checkpointing: true
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+gradient_accumulation_steps: 8
+num_train_epochs: 2.0
+seed: 42
+
+# --- Optimizer & LR schedule ---
+learning_rate: 2.0e-05
+weight_decay: 0.01
+max_grad_norm: 1.0
+lr_scheduler_type: cosine
+warmup_steps: 0.06
+
+# --- Evaluation & checkpointing (quarter-epoch cadence) ---
+eval_on_start: true
+eval_strategy: steps
+eval_steps: 45
+save_strategy: steps
+save_steps: 45
+save_total_limit: 10
+save_only_model: true
+output_dir: /mnt/halo/runs/gemma4_e4b_sft_v4_pure_human_run
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2
+
+# --- Tokens & stock Hub chat template (E4B MUST keep stock template; NO gemma4-chat.jinja!) ---
+assistant_message_template: "<|turn>model\n"
+pad_token: <pad>
