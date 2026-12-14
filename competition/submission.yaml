@@ -92,7 +92,7 @@ finetune:
     - "google: gemini-4-neon"
   eval_command: "python3 unslopper/eval_unslopper.py --model_path akhilaaa3/unslopper-grpo --eval_data akhilaaa3/unslopper-ft-gemma-data --seeds 42,43,44 --output_dir /tmp/unslopper_eval --report_to=none"
   eval_data: "akhilaaa3/unslopper-ft-gemma-data"
-  post: "https://x.com/Akhila_988/status/2132383477219934281"
+  post: "https://x.com/Akhila_988/status/2132384000316719183"
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
